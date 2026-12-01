@@ -135,9 +135,17 @@ p{font-weight:400}
 .card-index{position:absolute;top:14px;left:14px;z-index:2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(247,244,238,.9);color:var(--ink);font-size:.68rem;font-weight:700}
 .card-copy{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-top:13px}
 .card-copy h3{font-size:1.2rem}.card-copy span{color:var(--muted);font-size:.68rem;text-align:right;max-width:130px}
-.editorial-placeholder{width:100%;height:100%;display:grid;place-items:end start;padding:22px;background:linear-gradient(145deg,#121212,#292929);color:#fff;position:relative;overflow:hidden}
-.editorial-placeholder::before{content:'';position:absolute;width:190px;height:190px;border:38px solid var(--orange);border-radius:50%;right:-48px;top:-40px}
-.editorial-placeholder strong{font:800 1.35rem/.95 Quinn,sans-serif;letter-spacing:-.5px;position:relative;z-index:2;max-width:150px}
+.editorial-placeholder{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px 26px;background:linear-gradient(145deg,#181716 0%,#262320 100%);color:#fff;position:relative;overflow:hidden}
+.editorial-placeholder::before{content:'';position:absolute;width:190px;height:190px;border:36px solid rgba(255,92,26,.28);border-radius:50%;right:-48px;top:-40px}
+.editorial-placeholder::after{content:'';position:absolute;inset:12px;border:1px dashed rgba(247,244,238,.2);border-radius:16px;pointer-events:none}
+.editorial-placeholder .ph-badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;background:rgba(255,92,26,.18);border:1px solid rgba(255,92,26,.4);color:#ff8b5c;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.editorial-placeholder strong{font:800 1.3rem/1 Quinn,sans-serif;letter-spacing:-.4px;position:relative;z-index:2;max-width:240px}
+.editorial-placeholder span{position:relative;z-index:2;font-size:.72rem;color:rgba(247,244,238,.72);margin-top:6px;max-width:260px;line-height:1.45}
+.marquee-card .editorial-placeholder{justify-content:flex-start;padding-top:22px}
+.marquee-card .editorial-placeholder strong,.marquee-card .editorial-placeholder span{display:none}
+.work-card .editorial-placeholder{justify-content:flex-start;padding:56px 18px 80px}
+.work-card .editorial-placeholder strong{font-size:1.05rem}
+.work-card .editorial-placeholder span{display:none}
 
 /* Selected work marquee */
 .selected-marquee{padding:105px 0 96px;background:var(--ink);color:#fff;overflow:hidden}
@@ -922,9 +930,25 @@ p{font-weight:400}
 .contact-form{background:var(--white);border-radius:30px;padding:35px;border:1px solid var(--line)}.field{margin-bottom:18px}.field label{display:block;font-size:.75rem;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--paper);color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}.field textarea{min-height:130px;resize:vertical}
 
 /* Project detail */
-.project-detail-page{padding-top:76px}.project-detail-hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff}.project-detail-copy{padding:74px max(5vw,40px);display:flex;flex-direction:column;justify-content:center}.project-back{align-self:flex-start;margin-bottom:54px;background:transparent;border:0;color:#fff;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:700}.project-back span{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.35);border-radius:50%}.project-kicker{color:var(--orange);font-size:.75rem;font-weight:700;margin-bottom:16px}.project-detail-copy h1{font-size:clamp(3.7rem,7.4vw,8rem);max-width:760px}.project-detail-copy>p{color:#aaa;max-width:530px;margin-top:22px}.project-detail-cover{min-height:570px;background:var(--orange);overflow:hidden}.project-detail-cover img{width:100%;height:100%;object-fit:cover;display:block}.project-detail-cover.logo-detail img{object-fit:contain;padding:25%;background:var(--orange)}
+.project-detail-page{padding-top:76px}.project-detail-hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff}.project-detail-copy{padding:74px max(5vw,40px);display:flex;flex-direction:column;justify-content:center}.project-back{align-self:flex-start;margin-bottom:54px;background:transparent;border:0;color:#fff;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:700}.project-back span{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.35);border-radius:50%}.project-kicker-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}.project-kicker{color:var(--orange);font-size:.75rem;font-weight:700;margin-bottom:0}.project-tag-pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:9999px;background:rgba(255,92,26,.16);border:1px solid rgba(255,92,26,.45);color:#ff8a5b;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.project-detail-copy h1{font-size:clamp(3.7rem,7.4vw,8rem);max-width:760px}.project-detail-copy>p{color:#aaa;max-width:530px;margin-top:22px}.project-detail-cover{min-height:570px;background:var(--orange);overflow:hidden}.project-detail-cover img{width:100%;height:100%;object-fit:cover;display:block}.project-detail-cover.logo-detail img{object-fit:contain;padding:25%;background:var(--orange)}
 .project-story{padding:80px 0}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}.story-block{padding-top:22px;border-top:1px solid var(--line)}.story-block h2{font-size:clamp(2rem,3.8vw,3.7rem);margin-bottom:24px}.story-block p{color:var(--muted);line-height:1.85}.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.tool-chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:var(--white);font-size:.76rem;font-weight:600}.tool-chip img{width:21px;height:21px;object-fit:contain}
+.story-extra{margin-top:56px}.story-extra.is-hidden{display:none}.story-extra .story-block{max-width:860px}.story-extra-after{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}.story-extra-after.is-hidden{display:none}.story-extra-after .story-block{padding-top:0;border-top:0;max-width:860px}
+.project-link-pill-wrap{margin-top:26px}
+.project-link-pill{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:9999px;background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);font-family:Poppins,sans-serif;font-size:.86rem;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),background .28s ease,border-color .28s ease,color .28s ease,box-shadow .3s ease}
+.project-link-pill .pill-arrow{display:inline-block;font-size:.98rem;line-height:1;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.project-link-pill:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-3px);box-shadow:0 14px 32px rgba(255,92,26,.28)}
+.project-link-pill:hover .pill-arrow{transform:translate(3px,-3px)}
+.project-link-pill:focus-visible{outline:3px solid rgba(255,92,26,.45);outline-offset:4px}
 .delivery{padding:80px 0 110px;background:var(--white)}.delivery-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.delivery-head h2{font-size:clamp(2.7rem,5vw,5rem)}.delivery-head p{max-width:390px;color:var(--muted)}.delivery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.delivery-item{border-radius:25px;overflow:hidden;background:var(--soft);min-height:360px}.delivery-item.wide{grid-column:1/-1;min-height:560px}.delivery-item img{width:100%;height:100%;display:block;object-fit:cover}.delivery-item iframe{width:100%;height:100%;min-height:520px;border:0;display:block}.delivery-empty{grid-column:1/-1;min-height:480px;border-radius:28px;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;padding:40px}.delivery-empty div{max-width:500px}.delivery-empty h3{font-size:clamp(2.4rem,5vw,5rem);margin-bottom:16px}.delivery-empty p{color:#aaa}
+.delivery-placeholder{width:100%;height:100%;min-height:360px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;background:repeating-linear-gradient(-38deg,rgba(17,17,17,.035) 0 2px,transparent 2px 24px),linear-gradient(145deg,#f5f2eb 0%,#eae4d9 100%);border:1.5px dashed rgba(17,17,17,.22);border-radius:25px;color:var(--ink);position:relative;overflow:hidden}
+.delivery-item.wide .delivery-placeholder{min-height:440px}
+.delivery-placeholder::after{content:'';position:absolute;width:220px;height:220px;border-radius:50%;border:32px solid rgba(255,92,26,.12);right:-64px;bottom:-72px;pointer-events:none}
+.delivery-ph-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:2}
+.delivery-ph-kicker{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:9999px;background:rgba(255,92,26,.1);border:1px solid rgba(255,92,26,.26);color:var(--orange);font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.delivery-ph-ratio{font-size:.68rem;font-weight:600;color:var(--muted)}
+.delivery-ph-body{position:relative;z-index:2;max-width:440px}
+.delivery-ph-body h3{font-size:clamp(1.65rem,2.8vw,2.5rem);line-height:.96;margin-bottom:8px;color:var(--ink)}
+.delivery-ph-body p{font-size:.86rem;color:var(--muted);line-height:1.55}
 .project-cta{padding:95px 0;background:var(--orange);color:#fff;text-align:center}.project-cta h2{font-size:clamp(2.7rem,6vw,6rem);max-width:850px;margin:0 auto 32px}.project-cta .btn{background:#fff;color:var(--ink)}
 
 /* Footer */
@@ -1188,11 +1212,33 @@ p{font-weight:400}
   <!-- PÁGINA DE DETALHE DO PROJETO -->
   <div id="page-project" class="page project-detail-page">
     <section class="project-detail-hero">
-      <div class="project-detail-copy"><button class="project-back" type="button" onclick="backFromProject()"><span aria-hidden="true">←</span> Voltar</button><div class="project-kicker" id="projectKicker"></div><h1 id="projectTitle" data-animate-title></h1><p id="projectSummary"></p></div>
+      <div class="project-detail-copy">
+        <button class="project-back" type="button" onclick="backFromProject()"><span aria-hidden="true">←</span> Voltar</button>
+        <div class="project-kicker-row">
+          <div class="project-kicker" id="projectKicker"></div>
+          <span class="project-tag-pill" id="projectTagPill" style="display:none"></span>
+        </div>
+        <h1 id="projectTitle" data-animate-title></h1>
+        <p id="projectSummary"></p>
+      </div>
       <div class="project-detail-cover" id="projectHeroCover"></div>
     </section>
-    <section class="project-story"><div class="container story-grid"><div class="story-block reveal"><h2 data-animate-title>Visão geral</h2><p id="projectOverview"></p></div><div class="story-block reveal"><h2 data-animate-title>Identidade &amp; estratégia</h2><p id="projectStrategy"></p><div class="tools" id="projectTools"></div></div></div></section>
-    <section class="delivery"><div class="container"><div class="delivery-head"><h2 data-animate-title>Entrega final</h2><p id="projectDeliveryText"></p></div><div class="delivery-grid" id="projectMedia"></div></div></section>
+    <section class="project-story">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-block reveal"><h2 data-animate-title>Visão geral</h2><p id="projectOverview"></p></div>
+          <div class="story-block reveal"><h2 data-animate-title>Identidade e estratégia</h2><p id="projectStrategy"></p><div class="tools" id="projectTools"></div></div>
+        </div>
+        <div class="story-extra is-hidden" id="projectExtraBefore"></div>
+      </div>
+    </section>
+    <section class="delivery">
+      <div class="container">
+        <div class="delivery-head"><h2 data-animate-title>Entrega final</h2><p id="projectDeliveryText"></p></div>
+        <div class="delivery-grid" id="projectMedia"></div>
+        <div class="story-extra-after is-hidden" id="projectExtraAfter"></div>
+      </div>
+    </section>
     <section class="project-cta"><h2 data-animate-title>Quer criar algo que também fuja do óbvio?</h2><button class="btn" type="button" onclick="navigate('contact')">Vamos conversar</button></section>
   </div>
 </main>
@@ -1230,40 +1276,275 @@ const tools = {
 };
 
 const projects = {
-  /* ===== IDENTIDADE VISUAL (7 CARDS) ===== */
-  palha:{index:'01',title:'Palha das Maias',category:'Identidade Visual',cover:'img/portfolio/banners_cards/PALHA_DAS_MAIAS.jpg',position:'center',summary:'Uma identidade artesanal construída para transformar afeto em presença de marca.',overview:'Desenvolvimento completo da identidade visual para a doceria artesanal Palha das Maias, reunindo logotipo, paleta, tipografia, embalagens e aplicações de marca.',strategy:'A direção combina acolhimento, personalidade e consistência para criar uma marca reconhecível em diferentes pontos de contato — do produto ao conteúdo digital.',tools:['illustrator','photoshop','figma'],delivery:'A identidade ganha escala em embalagens, etiquetas e peças de apresentação.',media:['img/portfolio/banners_cards/PALHA_DAS_MAIAS.jpg','img/portfolio/palha-das-maias/MOCKUP_10.jpg','img/portfolio/palha-das-maias/etiqueta_mockup.jpg','img/portfolio/palha-das-maias/MOCKUP_12.jpg','img/portfolio/palha-das-maias/MOCKUP_6.jpg','img/portfolio/palha-das-maias/MOCKUP_11.jpg']},
-  memorias:{index:'04',title:'Memória nas Calçadas',category:'Identidade Visual',cover:'img/portfolio/banners_cards/MEMORIAS_NAS_CALCADAS.jpg',position:'center',summary:'Uma identidade editorial que transforma lembrança, território e narrativa em objeto.',overview:'Projeto de identidade e aplicação editorial construído em torno da memória urbana, com um conjunto visual que conecta livro, papelaria e materiais de apresentação.',strategy:'A direção valoriza textura, proximidade e ritmo editorial. Cada aplicação mantém a sensação de registro vivo, criando unidade entre conteúdo e suporte.',tools:['illustrator','photoshop'],delivery:'Livro, capa, papelaria e aplicações físicas formam uma entrega coesa e sensível.',media:['img/portfolio/banners_cards/MEMORIAS_NAS_CALCADAS.jpg','img/portfolio/memorias-nas-calçadas/livro_aberto+capa.jpg','img/portfolio/memorias-nas-calçadas/capa_livro.jpg','img/portfolio/memorias-nas-calçadas/livro_aberto.jpg','img/portfolio/memorias-nas-calçadas/papelaria.jpg','img/portfolio/memorias-nas-calçadas/uniforme_avental.jpg','img/portfolio/memorias-nas-calçadas/mockup1.jpg']},
-  stante:{index:'08',title:'Stante',category:'Identidade Visual',cover:'img/portfolio/banners_cards/STANTE.jpg',position:'center',summary:'Uma marca direta, flexível e pronta para ocupar diferentes superfícies.',overview:'Sistema de identidade visual apresentado por meio de logotipo, aplicações digitais, mockups e materiais gráficos.',strategy:'A direção explora contraste, repetição e uma assinatura de marca consistente para garantir reconhecimento em escalas e contextos diferentes.',tools:['illustrator','photoshop','figma'],delivery:'A identidade se completa em telas, peças físicas, adesivos e aplicações de marca.',media:['img/portfolio/banners_cards/STANTE.jpg','img/portfolio/Stante/mockup_4.jpg','img/portfolio/Stante/mockup_logo.png','img/portfolio/Stante/mockup_celular.jpg','img/portfolio/Stante/Mockup_3.jpg','img/portfolio/Stante/logo_stante.jpg','img/portfolio/Stante/LOGO_PRINCIPAL_stante.jpg']},
-  globo:{index:'09',title:'Biscoito Globo',category:'Rebranding & Embalagem',cover:'img/portfolio/globo_sacola.jpg',position:'center',summary:'Releitura contemporânea de um ícone carioca, preservando afeto, brasilidade e impacto de gôndola.',overview:'Projeto completo de rebranding para o clássico Biscoito Globo, atualizando tipografia, mascote, sistema de embalagens e merchandising sem perder sua memória afetiva.',strategy:'O sistema equilibra a tradição verde-amarela-vermelha das praias do Rio com um grid modular limpo, selos ilustrados e embalagens de alta legibilidade.',tools:['illustrator','photoshop'],delivery:'Embalagens de polvilho doce e salgado, sacola ecológica, selo ilustrado e campanha de lançamento.',media:['img/portfolio/globo_logo_verde.png','img/portfolio/globo_embalagem_polvilho.jpg','img/portfolio/globo_embalagens_floating.jpg','img/portfolio/globo_logo_amarelo.png','img/portfolio/globo_mascote_selo.png','img/portfolio/globo_sacola.jpg','img/portfolio/globo_merchandising.jpg']},
-  palha_pack:{index:'10',title:'Palha — Packaging',category:'Identidade & Embalagem',cover:'img/portfolio/palha-das-maias/MOCKUP_1.jpg',position:'center',summary:'Sistema de caixas, cintas e kits presenteáveis com padronagem proprietária.',overview:'Desdobramento da identidade visual da Palha das Maias focado na experiência de unboxing, padronagens geométricas e papelaria de produto.',strategy:'As embalagens combinam marrom cacau profundo e rosa pastel para destacar o produto artesanal no ponto de venda e no delivery.',tools:['illustrator','photoshop'],delivery:'Caixas de presente, kits de doces, fachada e embalagens individuais.',media:['img/portfolio/palha-das-maias/MOCKUP_1.jpg','img/portfolio/palha-das-maias/MOCKUP_5.jpg','img/portfolio/palha-das-maias/MOCKUP_3.jpg','img/portfolio/palha-das-maias/MOCKUP_7.jpg','img/portfolio/palha-das-maias/MOCKUP_9.jpg']},
-  stante_app:{index:'11',title:'Stante — UI & App',category:'Identidade Digital',cover:'img/portfolio/Stante/Mockup_3.jpg',position:'center',summary:'Identidade visual aplicada à experiência mobile e catálogo de streaming.',overview:'Construção do ecossistema visual do aplicativo Stante, desde o ícone na tela inicial até a interface de navegação e vitrines de títulos.',strategy:'O vermelho vibrante conduz o olhar do usuário e garante presença imediata tanto em telas escuras quanto em materiais promocionais.',tools:['figma','illustrator'],delivery:'Telas principais do aplicativo, ícone mobile e apresentações multi-device.',media:['img/portfolio/Stante/Mockup_3.jpg','img/portfolio/Stante/mockup_2.jpg','img/portfolio/Stante/mockup_1.jpg','img/portfolio/Stante/mockups_varios_celulares.jpg']},
-  memorias_ed:{index:'12',title:'Memória — Editorial',category:'Design Editorial',cover:'img/portfolio/memorias-nas-calçadas/capa_livro.jpg',position:'center',summary:'Projeto gráfico e diagramação de livro turístico sobre histórias e calçadas do Rio.',overview:'Concepção editorial, capa, miolo e sistema tipográfico para o livro Memória nas Calçadas, dando visibilidade à história e cartografia afetiva.',strategy:'O azul institucional conversa com a sinalização urbana do Rio de Janeiro e organiza mapas, fotografias e relatos históricos.',tools:['illustrator','photoshop'],delivery:'Capa dura, páginas internas diagramadas, kit de papelaria e catálogo.',media:['img/portfolio/memorias-nas-calçadas/capa_livro.jpg','img/portfolio/memorias-nas-calçadas/livro_aberto.jpg','img/portfolio/memorias-nas-calçadas/LOGO PRINCIPAL_H_C.jpg','img/portfolio/memorias-nas-calçadas/logo-e-cor.jpg']},
+  /* ===== IDENTIDADE VISUAL ===== */
+  palha:{
+    index:'01',
+    title:'Palha das Maias',
+    category:'Identidade Visual',
+    cover:'img/portfolio/banners_cards/PALHA_DAS_MAIAS.jpg',
+    position:'center',
+    summary:'Uma identidade artesanal construída para transformar afeto em presença de marca.',
+    overview:'Desenvolvimento completo da identidade visual para a doceria artesanal Palha das Maias, reunindo logotipo, paleta, tipografia, embalagens e aplicações de marca.',
+    strategy:'A direção combina acolhimento, personalidade e consistência para criar uma marca reconhecível e original em diferentes pontos de contato, sem perder o lado divertido que traz dinamismo para as festas, já que a cliente atende casamentos, festas de 15 anos e eventos em geral. O projeto acompanha a marca tanto no conteúdo digital quanto nos materiais impressos.',
+    extraSection:{
+      title:'Papelaria e produto',
+      position:'after-gallery',
+      text:'Desdobramos a identidade focando na experiência de unboxing, nas padronagens geométricas e na papelaria, combinando o marrom cacau com o rosa pastel para destacar o produto artesanal vendido e distribuído tanto em eventos quanto no delivery.'
+    },
+    tools:['illustrator','photoshop','figma'],
+    delivery:'A identidade ganha escala em embalagens, etiquetas e peças de apresentação.',
+    media:['img/portfolio/banners_cards/PALHA_DAS_MAIAS.jpg','img/portfolio/palha-das-maias/MOCKUP_10.jpg','img/portfolio/palha-das-maias/etiqueta_mockup.jpg','img/portfolio/palha-das-maias/MOCKUP_12.jpg','img/portfolio/palha-das-maias/MOCKUP_6.jpg','img/portfolio/palha-das-maias/MOCKUP_11.jpg']
+  },
+  cabecao:{
+    index:'06',
+    title:'Cabeção',
+    tag:'Case de Estudo',
+    category:'Case de Estudo',
+    placeholder:true,
+    placeholderBadge:'Case de Estudo · Jogo de Tabuleiro',
+    placeholderTitle:'Cabeção — Board Game ENEM',
+    placeholderNote:'Espaço reservado para capa oficial do tabuleiro, cartas, peões e embalagem.',
+    summary:'Jogo de tabuleiro educativo para estudantes em preparação para o ENEM, unindo estratégia, identidade visual e produção gráfica.',
+    overview:'Projeto de extensão da faculdade em que desenvolvi toda a visão geral, a estratégia e a identidade visual do Cabeção, um jogo de tabuleiro educativo para estudantes em preparação para o ENEM. Em partidas de 36 a 42 minutos para 2 a 6 jogadores, o jogo combina referências de Jogo da Vida, Banco Imobiliário e uma lógica de pontuação inspirada na TRI, com 36 casas calibradas por 3.000 simulações para a disputa por vagas em universidades do Rio de Janeiro.',
+    strategy:'A direção de arte usa o cérebro humano como metáfora do aprendizado, tanto no percurso orgânico do tabuleiro quanto no logotipo. A paleta une azul escuro, roxo, rosa e branco com tons pastel em aquarela para diferenciar categorias e áreas do ENEM, combinada à tipografia Bubblegum Sans e Poppins, cartas limpas para evitar cansaço visual e seis peões em cone diferenciados por cor e acessório.',
+    extraSection:{
+      title:'Produção',
+      position:'before-gallery',
+      text:'O fechamento uniu ilustração digital em aquarela no Clip Studio Paint e finalização vetorial em CMYK no Adobe Illustrator, pronto para gráfica. O conjunto reúne tabuleiro rígido de 50×50 cm dobrável em cruz, caixa rígida sob medida, 126 cartas no padrão Poker diagramadas em folhas A3 com espelhamento frente e verso, dado, fichas e gabaritos.'
+    },
+    tools:['clipstudio','illustrator'],
+    delivery:'Espaços reservados para as fotos oficiais do tabuleiro, cartas, peões e embalagem.',
+    media:[
+      {placeholder:true,wide:true,kicker:'01 · Tabuleiro',title:'Tabuleiro Rígido (50×50 cm)',note:'Espaço reservado para fotografia do tabuleiro dobrável em cruz com percurso orgânico em 36 casas.',ratio:'16:9 · Destaque'},
+      {placeholder:true,kicker:'02 · Cartas',title:'126 Cartas (Padrão Poker)',note:'Espaço reservado para mockups das cartas diagramadas frente e verso por área do ENEM.',ratio:'4:3'},
+      {placeholder:true,kicker:'03 · Peões',title:'Peões em Cone (6 modelos)',note:'Espaço reservado para fotos dos seis peões diferenciados por cor e acessório.',ratio:'4:3'},
+      {placeholder:true,wide:true,kicker:'04 · Embalagem',title:'Caixa Rígida & Componentes',note:'Espaço reservado para fotos da caixa sob medida, dado, fichas e gabaritos prontos para gráfica.',ratio:'16:9 · Destaque'}
+    ]
+  },
+  memorias:{
+    index:'04',
+    title:'Memória nas Calçadas',
+    tag:'Case de Estudo',
+    category:'Identidade Visual',
+    cover:'img/portfolio/banners_cards/MEMORIAS_NAS_CALCADAS.jpg',
+    position:'center',
+    summary:'Uma identidade editorial que transforma lembrança, território e narrativa em objeto.',
+    overview:'Projeto de extensão da faculdade voltado para identidade e aplicação editorial em torno da memória urbana, com um conjunto visual que conecta livro, papelaria e materiais de impressão. O trabalho foi feito em parceria com vários estudantes, e todos os créditos da equipe estão registrados no arquivo base.',
+    strategy:'A identidade traz conforto visual com a aplicação do azul e do grafismo do quebra-cabeça, dando mais textura e ritmo ao livro, que funciona tanto impresso quanto em e-book. A estratégia foi desenvolver um livro pensado para ficar na biblioteca, permitindo que várias pessoas conheçam a história do Rio de Janeiro.',
+    extraSection:{
+      title:'Editorial',
+      position:'after-gallery',
+      text:'Concepção editorial, capa, miolo e sistema tipográfico do livro Memória nas Calçadas, usando o azul institucional em diálogo com a sinalização urbana do Rio de Janeiro para organizar mapas, fotografias e relatos históricos da cidade.',
+      cta:{
+        label:'Abrir arquivo do livro',
+        href:'#' // TODO: inserir link final
+      }
+    },
+    tools:['illustrator','photoshop'],
+    delivery:'Livro, capa, papelaria e aplicações físicas formam uma entrega coesa e sensível.',
+    media:['img/portfolio/banners_cards/MEMORIAS_NAS_CALCADAS.jpg','img/portfolio/memorias-nas-calçadas/livro_aberto+capa.jpg','img/portfolio/memorias-nas-calçadas/capa_livro.jpg','img/portfolio/memorias-nas-calçadas/livro_aberto.jpg','img/portfolio/memorias-nas-calçadas/papelaria.jpg','img/portfolio/memorias-nas-calçadas/uniforme_avental.jpg','img/portfolio/memorias-nas-calçadas/mockup1.jpg']
+  },
+  stante:{
+    index:'08',
+    title:'Stante',
+    category:'Identidade Visual',
+    cover:'img/portfolio/banners_cards/STANTE.jpg',
+    position:'center',
+    summary:'Sistema pessoal de catálogo digital e identidade visual para organizar coleção física de livros e filmes.',
+    overview:'Sistema pessoal de catálogo digital criado para organizar os filmes guardados nas prateleiras e estantes da minha casa. O projeto reúne a identidade visual completa, com logotipo, aplicações, mockups e todo o visual do site, do UX ao UI, pensado tanto para a versão desktop quanto para a versão web.',
+    strategy:'A estratégia partiu da necessidade de conseguir me encontrar dentro da minha própria coleção de livros e filmes. O Stante não é um catálogo para assistir aos filmes lá dentro, mas funciona como uma biblioteca pessoal: quando clico em um título, consigo localizar exatamente onde ele está guardado.',
+    extraSection:{
+      title:'UI & UX',
+      position:'after-gallery',
+      text:'Construção do visual do aplicativo e site Stante, do ícone até a tela inicial e a interface de navegação, usando o vermelho vibrante em contraste com telas escuras inspiradas na estética da Netflix para destacar as vitrines de títulos.',
+      cta:{
+        label:'Acessar e testar o site',
+        href:'#' // TODO: inserir link final
+      }
+    },
+    tools:['illustrator','photoshop','figma'],
+    delivery:'A identidade se completa em telas, peças físicas, adesivos e aplicações de marca.',
+    media:['img/portfolio/banners_cards/STANTE.jpg','img/portfolio/Stante/mockup_4.jpg','img/portfolio/Stante/mockup_logo.png','img/portfolio/Stante/mockup_celular.jpg','img/portfolio/Stante/Mockup_3.jpg','img/portfolio/Stante/logo_stante.jpg','img/portfolio/Stante/LOGO_PRINCIPAL_stante.jpg']
+  },
+  globo:{
+    index:'09',
+    title:'Biscoito Globo',
+    category:'Rebranding & Embalagem',
+    cover:'img/portfolio/globo_sacola.jpg',
+    position:'center',
+    summary:'Releitura contemporânea de um ícone carioca, preservando afeto, brasilidade e impacto de gôndola.',
+    overview:'Projeto completo de rebranding para o clássico Biscoito Globo, atualizando tipografia, mascote, sistema de embalagens e merchandising sem perder a memória afetiva e os traços clássicos da marca, deixando o visual mais atual e agradável.',
+    strategy:'O sistema mantém o carisma clássico da marca nas praias do Rio e organiza as informações em um grid modular limpo, com selos ilustrados e embalagens de alta legibilidade.',
+    tools:['illustrator','photoshop'],
+    delivery:'Embalagens de polvilho doce e salgado, sacola ecológica, selo ilustrado e campanha de lançamento.',
+    media:['img/portfolio/globo_logo_verde.png','img/portfolio/globo_embalagem_polvilho.jpg','img/portfolio/globo_embalagens_floating.jpg','img/portfolio/globo_logo_amarelo.png','img/portfolio/globo_mascote_selo.png','img/portfolio/globo_sacola.jpg','img/portfolio/globo_merchandising.jpg']
+  },
+  palha_pack:{index:'10',title:'Palha — Packaging',category:'Identidade & Embalagem',cover:'img/portfolio/palha-das-maias/MOCKUP_1.jpg',position:'center',summary:'Sistema de caixas, cintas e kits presenteáveis com padronagem proprietária.',overview:'Desdobramento da identidade visual da Palha das Maias focado na experiência de unboxing, padronagens geométricas e papelaria de produto.',strategy:'Desdobramos a identidade focando na experiência de unboxing, nas padronagens geométricas e na papelaria, combinando o marrom cacau com o rosa pastel para destacar o produto artesanal vendido e distribuído tanto em eventos quanto no delivery.',tools:['illustrator','photoshop'],delivery:'Caixas de presente, kits de doces, fachada e embalagens individuais.',media:['img/portfolio/palha-das-maias/MOCKUP_1.jpg','img/portfolio/palha-das-maias/MOCKUP_5.jpg','img/portfolio/palha-das-maias/MOCKUP_3.jpg','img/portfolio/palha-das-maias/MOCKUP_7.jpg','img/portfolio/palha-das-maias/MOCKUP_9.jpg']},
+  stante_app:{index:'11',title:'Stante — UI & App',category:'Identidade Digital',cover:'img/portfolio/Stante/Mockup_3.jpg',position:'center',summary:'Identidade visual aplicada à experiência mobile e catálogo pessoal de filmes.',overview:'Construção do visual do aplicativo e site Stante, do ícone até a tela inicial e a interface de navegação, usando o vermelho vibrante em contraste com telas escuras inspiradas na estética da Netflix para destacar as vitrines de títulos.',strategy:'A estratégia partiu da necessidade de conseguir me encontrar dentro da minha própria coleção de livros e filmes, funcionando como uma biblioteca pessoal para localizar exatamente onde cada título está guardado.',tools:['figma','illustrator'],delivery:'Telas principais do aplicativo, ícone mobile e apresentações multi-device.',media:['img/portfolio/Stante/Mockup_3.jpg','img/portfolio/Stante/mockup_2.jpg','img/portfolio/Stante/mockup_1.jpg','img/portfolio/Stante/mockups_varios_celulares.jpg']},
+  memorias_ed:{index:'12',title:'Memória — Editorial',tag:'Case de Estudo',category:'Design Editorial',cover:'img/portfolio/memorias-nas-calçadas/capa_livro.jpg',position:'center',summary:'Projeto gráfico e diagramação de livro turístico sobre histórias e calçadas do Rio.',overview:'Concepção editorial, capa, miolo e sistema tipográfico do livro Memória nas Calçadas, usando o azul institucional em diálogo com a sinalização urbana do Rio de Janeiro para organizar mapas, fotografias e relatos históricos da cidade.',strategy:'A identidade traz conforto visual com a aplicação do azul e do grafismo do quebra-cabeça, dando mais textura e ritmo ao livro, que funciona tanto impresso quanto em e-book.',tools:['illustrator','photoshop'],delivery:'Capa dura, páginas internas diagramadas, kit de papelaria e catálogo.',media:['img/portfolio/memorias-nas-calçadas/capa_livro.jpg','img/portfolio/memorias-nas-calçadas/livro_aberto.jpg','img/portfolio/memorias-nas-calçadas/LOGO PRINCIPAL_H_C.jpg','img/portfolio/memorias-nas-calçadas/logo-e-cor.jpg']},
 
-  /* ===== SOCIAL MEDIAS (7 CARDS) ===== */
-  adrienne:{index:'03',title:'Adrienne Bentes',category:'Social Media',cover:'img/portfolio/banners_cards/adrienne_bentes.jpg',position:'center',summary:'Uma linguagem visual acolhedora e segura para comunicação médica especializada.',overview:'Desenvolvimento de identidade visual e campanha para redes sociais da Dra. Adrienne Bentes, médica coloproctologista e especialista em endoscopia digestiva e tecnologia a laser.',strategy:'A campanha equilibra clareza, proximidade e credibilidade. A direção visual cria continuidade entre temas educativos, rotina clínica e conteúdos de orientação.',tools:['photoshop','illustrator'],delivery:'O sistema se desdobra em posts, séries editoriais e carrosséis com leitura consistente.',media:['img/portfolio/banners_cards/adrienne_bentes.jpg','img/portfolio/POST 1_adri.jpg','img/portfolio/POST 2_adri.jpg','img/portfolio/POST 3_adri.jpg','img/portfolio/POST 4_adri.jpg','img/portfolio/POST 5_adri.jpg','img/portfolio/POST 6_adri.jpg']},
-  debora:{index:'07',title:'Débora Stürmer',category:'Social Media',cover:'img/portfolio/banners_cards/DEBORA_STURMER.jpg',position:'center',summary:'Conteúdo médico transformado em uma presença digital clara, humana e consistente.',overview:'Desenvolvimento de campanha visual para as redes sociais da Dra. Débora Stürmer, reunindo posts estáticos, carrosséis, stories e conteúdos educativos.',strategy:'O projeto organiza temas diversos em uma identidade reconhecível, equilibrando informação, confiança e leveza para apoiar uma comunicação recorrente.',tools:['photoshop','illustrator'],delivery:'Feed, peças individuais e carrosséis formam um ecossistema visual contínuo.',media:['img/portfolio/banners_cards/DEBORA_STURMER.jpg','img/portfolio/01.png','img/portfolio/02.png','img/portfolio/03.png','img/portfolio/04.png','img/portfolio/05.png','img/portfolio/06.png','img/portfolio/POST7.png','img/portfolio/POST 8.png','img/portfolio/POST9.png','img/portfolio/POST 10.1.png']},
-  cpa:{index:'13',title:'Clínica CPA',category:'Social Media & Campanha',cover:'img/portfolio/CPA/CPA JUN POST 1.jpg',position:'center',summary:'Direção visual em tons de verde para clínica médica com equipe 100% feminina.',overview:'Campanha mensal para redes sociais da CPA — Coloproctologistas Associados, aliando acolhimento, prevenção e autoridade médica.',strategy:'Grid harmônico 3x2 combinado a carrosséis educativos de alta retenção sobre saúde intestinal e qualidade de vida.',tools:['photoshop','illustrator'],delivery:'Peças estáticas de feed e sequência de carrosséis interativos.',media:['img/portfolio/CPA/CPA JUN POST 1.jpg','img/portfolio/CPA/CPA JUN POST 2.jpg','img/portfolio/CPA/CPA abr POST 3.jpg','img/portfolio/CPA/CPA jun POST 4.jpg','img/portfolio/CPA/CPA abr POST 5.jpg','img/portfolio/CPA/CPA-JUNHO-POST-6.png']},
-  aura:{index:'14',title:'AURA Digital',category:'Social Media & Branding',cover:'img/portfolio/AURA/post 06_06 (jogo).jpg',position:'center',summary:'Peças de impacto e direção de arte vibrante para engajamento em redes sociais.',overview:'Série de criativos e posts desenvolvidos para a marca AURA, explorando tipografia expressiva, fotografia e composições dinâmicas.',strategy:'Cada peça foi desenhada para parar o scroll no feed mantendo unidade cromática e assinatura visual própria.',tools:['photoshop','illustrator'],delivery:'Conjunto de posts de campanha e peças interativas para feed.',media:['img/portfolio/AURA/post 06_06 (jogo).jpg','img/portfolio/AURA/post 09_06.jpg','img/portfolio/AURA/post 15_06.jpg','img/portfolio/AURA/post 18_06.jpg','img/portfolio/AURA/post19.jpg']},
-  adrienne_carro:{index:'15',title:'Adrienne — Carrosséis',category:'Carrossel Interativo',cover:'img/portfolio/POST-8-carro_01.png',position:'center',summary:'Narrativa visual contínua em 7 slides sobre mitos e verdades na coloproctologia.',overview:'Desenvolvimento de carrosséis educativos com transição fluida entre lâminas para o perfil da Dra. Adrienne Bentes.',strategy:'Hierarquia tipográfica clara e ritmo de deslize pensado para maximizar salvamentos e compartilhamentos.',tools:['photoshop','illustrator'],delivery:'Sequência completa de 7 lâminas conectadas.',media:['img/portfolio/POST-8-carro_01.png','img/portfolio/POST-8-carro_02.png','img/portfolio/POST-8-carro_03.png','img/portfolio/POST-8-carro_04.png','img/portfolio/POST-8-carro_05.png','img/portfolio/POST-8-carro_06.png','img/portfolio/POST-8-carro_07.png']},
-  debora_carro:{index:'16',title:'Débora — Editorial',category:'Carrossel Estética',cover:'img/portfolio/POST 10.1.png',position:'center',summary:'Carrossel editorial de 5 lâminas sobre naturalidade estética e dermatologia.',overview:'Sequência visual sofisticada em tons terrosos e off-white para educação de pacientes em dermatologia estética.',strategy:'Layout editorial inspirado em revistas de beleza e bem-estar, reforçando posicionamento premium.',tools:['photoshop','illustrator'],delivery:'Carrossel completo de 5 slides em alta resolução.',media:['img/portfolio/POST 10.1.png','img/portfolio/POST 10.2.png','img/portfolio/POST 10.3.png','img/portfolio/POST 10.4.png','img/portfolio/POST 10.5.png']},
+  /* ===== SOCIAL MEDIAS ===== */
+  adrienne:{
+    index:'03',
+    title:'Adrienne Bentes',
+    category:'Social Media',
+    cover:'img/portfolio/banners_cards/adrienne_bentes.jpg',
+    position:'center',
+    summary:'Uma linguagem visual acolhedora e segura para comunicação médica especializada.',
+    overview:'Desenvolvimento de identidade visual e campanha para redes sociais da Dra. Adrienne Bentes, médica coloproctologista e especialista em endoscopia digestiva e tecnologia a laser.',
+    strategy:'A campanha equilibra clareza, proximidade e credibilidade, criando unidade visual entre conteúdos educativos, rotina clínica e posts de orientação. O planejamento visual também considerou a organização do grid no feed, alternando posts escuros e claros para formar um efeito xadrez ao longo do perfil.',
+    extraSection:{
+      title:'Carrosséis',
+      position:'after-gallery',
+      text:'Desenvolvimento de carrosséis educativos com transição fluida entre lâminas para o perfil da Dra. Adrienne Bentes, combinando hierarquia tipográfica clara e ritmo de leitura pensado para estimular salvamentos e compartilhamentos.'
+    },
+    tools:['photoshop','illustrator'],
+    delivery:'O sistema se desdobra em posts, séries editoriais e carrosséis com leitura consistente.',
+    media:['img/portfolio/banners_cards/adrienne_bentes.jpg','img/portfolio/POST 1_adri.jpg','img/portfolio/POST 2_adri.jpg','img/portfolio/POST 3_adri.jpg','img/portfolio/POST 4_adri.jpg','img/portfolio/POST 5_adri.jpg','img/portfolio/POST 6_adri.jpg']
+  },
+  debora:{
+    index:'07',
+    title:'Débora Stürmer',
+    category:'Social Media',
+    cover:'img/portfolio/banners_cards/DEBORA_STURMER.jpg',
+    position:'center',
+    summary:'Conteúdo médico transformado em uma presença digital clara, humana e consistente.',
+    overview:'Desenvolvimento de campanha visual para as redes sociais da Dra. Débora Stürmer, reunindo posts estáticos, carrosséis e conteúdos educativos.',
+    strategy:'O projeto organiza temas variados dentro de uma identidade fácil de reconhecer, seguindo e replicando a identidade visual criada pela agência para manter o perfil coeso, com informação, confiança e leveza. O feed também foi estruturado pensando na harmonia do grid, alternando posts escuros e claros para criar um efeito xadrez.',
+    extraSection:{
+      title:'Editorial',
+      position:'after-gallery',
+      text:'Layout editorial em tons terrosos e off-white inspirado em revistas de beleza e bem-estar, reforçando um posicionamento mais sofisticado na educação de pacientes em dermatologia estética.'
+    },
+    tools:['photoshop','illustrator'],
+    delivery:'Feed, peças individuais e carrosséis formam um ecossistema visual contínuo.',
+    media:['img/portfolio/banners_cards/DEBORA_STURMER.jpg','img/portfolio/01.png','img/portfolio/02.png','img/portfolio/03.png','img/portfolio/04.png','img/portfolio/05.png','img/portfolio/06.png','img/portfolio/POST7.png','img/portfolio/POST 8.png','img/portfolio/POST9.png','img/portfolio/POST 10.1.png']
+  },
+  cpa:{
+    index:'13',
+    title:'Clínica CPA',
+    category:'Social Media & Campanha',
+    cover:'img/portfolio/CPA/CPA JUN POST 1.jpg',
+    position:'center',
+    summary:'Direção visual em tons de verde para clínica médica com equipe 100% feminina.',
+    overview:'Campanha mensal para redes sociais da CPA (Coloproctologistas Associados), unindo acolhimento, prevenção e autoridade médica, incluindo desdobramentos educativos voltados para conscientização e autocuidado.',
+    strategy:'O projeto segue a identidade visual criada pela agência, renovando as imagens por meio de uma curadoria cuidadosa. O feed foi planejado em formato de xadrez, alternando posts escuros e claros, usando o contraste entre o verde escuro institucional e fundos suaves para facilitar a leitura rápida no celular e prender a atenção nos carrosséis educativos sobre saúde intestinal e qualidade de vida.',
+    tools:['photoshop','illustrator'],
+    delivery:'Peças estáticas de feed e sequência de carrosséis interativos.',
+    media:['img/portfolio/CPA/CPA JUN POST 1.jpg','img/portfolio/CPA/CPA JUN POST 2.jpg','img/portfolio/CPA/CPA abr POST 3.jpg','img/portfolio/CPA/CPA jun POST 4.jpg','img/portfolio/CPA/CPA abr POST 5.jpg','img/portfolio/CPA/CPA-JUNHO-POST-6.png']
+  },
+  aura:{
+    index:'14',
+    title:'AURA Digital',
+    category:'Social Media & Branding',
+    cover:'img/portfolio/AURA/post 06_06 (jogo).jpg',
+    position:'center',
+    summary:'Peças de impacto e direção de arte de casa noturna para engajamento em redes sociais.',
+    overview:'Série de criativos e posts desenvolvidos para a AURA, um bar e pub da Zona Norte do Rio de Janeiro, explorando uma estética de casa noturna com tipografia marcante, fotografia e composições dinâmicas.',
+    strategy:'A identidade foi criada do zero junto com a equipe do bar para trazer o ar de casa noturna com um toque sofisticado em detalhes dourados. Cada peça foi pensada para chamar atenção no feed mantendo a mesma paleta, com o grid planejado em xadrez alternando posts escuros e claros, além do desdobramento de campanhas antecipadas para a Copa do Mundo.',
+    tools:['photoshop','illustrator'],
+    delivery:'Conjunto de posts de campanha e peças interativas para feed.',
+    media:['img/portfolio/AURA/post 06_06 (jogo).jpg','img/portfolio/AURA/post 09_06.jpg','img/portfolio/AURA/post 15_06.jpg','img/portfolio/AURA/post 18_06.jpg','img/portfolio/AURA/post19.jpg']
+  },
+  adrienne_carro:{index:'15',title:'Adrienne — Carrosséis',category:'Carrossel Interativo',cover:'img/portfolio/POST-8-carro_01.png',position:'center',summary:'Narrativa visual contínua em 7 slides sobre mitos e verdades na coloproctologia.',overview:'Desenvolvimento de carrosséis educativos com transição fluida entre lâminas para o perfil da Dra. Adrienne Bentes, combinando hierarquia tipográfica clara e ritmo de leitura pensado para estimular salvamentos e compartilhamentos.',strategy:'Hierarquia tipográfica clara e ritmo de deslize pensado para maximizar salvamentos e compartilhamentos.',tools:['photoshop','illustrator'],delivery:'Sequência completa de 7 lâminas conectadas.',media:['img/portfolio/POST-8-carro_01.png','img/portfolio/POST-8-carro_02.png','img/portfolio/POST-8-carro_03.png','img/portfolio/POST-8-carro_04.png','img/portfolio/POST-8-carro_05.png','img/portfolio/POST-8-carro_06.png','img/portfolio/POST-8-carro_07.png']},
+  debora_carro:{index:'16',title:'Débora — Editorial',category:'Carrossel Estética',cover:'img/portfolio/POST 10.1.png',position:'center',summary:'Carrossel editorial de 5 lâminas sobre naturalidade estética e dermatologia.',overview:'Layout editorial em tons terrosos e off-white inspirado em revistas de beleza e bem-estar, reforçando um posicionamento mais sofisticado na educação de pacientes em dermatologia estética.',strategy:'Sequência visual sofisticada alinhada ao grid xadrez do perfil para educação de pacientes em dermatologia estética.',tools:['photoshop','illustrator'],delivery:'Carrossel completo de 5 slides em alta resolução.',media:['img/portfolio/POST 10.1.png','img/portfolio/POST 10.2.png','img/portfolio/POST 10.3.png','img/portfolio/POST 10.4.png','img/portfolio/POST 10.5.png']},
   cpa_carro:{index:'17',title:'CPA — Prevenção',category:'Carrossel Informativo',cover:'img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_01.png',position:'center',summary:'Guia visual em 5 slides sobre exames preventivos e saúde integrativa.',overview:'Desdobramento educativo da campanha da Clínica CPA voltado à conscientização e autocuidado.',strategy:'Contraste entre verde escuro institucional e fundos suaves para leitura rápida no mobile.',tools:['photoshop','illustrator'],delivery:'Carrossel de 5 slides finalizado para Instagram.',media:['img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_01.png','img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_02.png','img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_03.png','img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_04.png','img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_05.png']},
 
-  /* ===== EDIÇÃO DE VÍDEO & MOTION (6 CARDS) ===== */
-  shell:{index:'02',title:'Shell',category:'Edição de Vídeo & Motion',cover:'img/portfolio/banners_cards/shell.jpg',position:'center',summary:'Montagem e motion para comunicar projetos, pessoas e movimento dentro da Shell.',overview:'Amostra de montagem e motion design desenvolvida para vídeos institucionais da Shell, com foco nos projetos da companhia e na comunicação interna com seus colaboradores.',strategy:'O ritmo da edição organiza a informação sem perder energia. Elementos gráficos, cortes e transições trabalham juntos para tornar a narrativa corporativa mais direta e envolvente.',tools:['premiere','after'],delivery:'A entrega final reúne edição, acabamento e motion em peças audiovisuais institucionais.',media:[{video:'https://drive.google.com/file/d/1ILkdwAjzsTZV6SwZE9l4BXx0Bc_hOc4_/preview'},{video:'https://drive.google.com/file/d/1AyevKei0-9TExSF5zS3Qs_K3ttqpz2Qk/preview'}]},
-  au:{index:'05',title:'Academia do Universitário',category:'Edição de Vídeo & Motion',cover:'img/logo_au.png',coverClass:'orange',summary:'Conteúdo audiovisual pensado para autoridade, ritmo e retenção.',overview:'Parceria de produção audiovisual para a Academia do Universitário, incluindo vídeo institucional e peças verticais com foco em empreendedorismo, posicionamento e presença digital.',strategy:'Cortes dinâmicos, legendas e motion organizam falas e criam pontos de atenção. O sistema foi pensado para funcionar tanto em uma narrativa institucional quanto em conteúdos curtos.',tools:['premiere','after','capcut'],delivery:'A entrega combina peças institucionais e linguagem adaptável a vídeos verticais.',media:[{video:'https://drive.google.com/file/d/1M_F3s7hwAxKjZHBPGNEQXVAiD2IllTVV/preview'},{video:'https://drive.google.com/file/d/1YB57TbKuCFo00IikUmMD8oA3N6b7TgiO/preview'},{image:'img/servicos/REELS - EDIÇAO.jpg'}]},
-  led_globo:{index:'18',title:'Prêmio LED Globo',category:'Motion Design Premiado',cover:'img/servicos/2da588cac59c65b7f696b55736ee2b0c.jpg',position:'center',summary:'Motion de MiniMapa vencedor do Prêmio LED Globo, mapeando informação visual com precisão.',overview:'Projeto de motion design premiado que traduz dados e localização espacial em uma narrativa gráfica dinâmica.',strategy:'Animação de curvas, câmera 2.5D e sincronia sonora para guiar o espectador com clareza e impacto cinematográfico.',tools:['after','illustrator'],delivery:'Três peças de motion design finalizadas para exibição.',media:[{video:'https://drive.google.com/file/d/1qaRoTwM5QhxuSzjGDVvJi9ix1BbfYRcY/preview'},{video:'https://drive.google.com/file/d/1gnj2VW0SWIOUWCqMiY7rtsbiqodZi2w-/preview'},{video:'https://drive.google.com/file/d/1fJCZETNXBbE24Uq-fgQ8FHq1plbvV5Vo/preview'}]},
-  stages:{index:'19',title:'Stages — Motion',category:'Campanha de Motion',cover:'img/servicos/REELS - EDIÇAO.jpg',position:'center',summary:'Campanha de motion design de 18s focada em dinamismo, ritmo tipográfico e impacto.',overview:'Peça publicitária em motion graphics desenvolvida para a Stages com transições rápidas e identidade sonora marcante.',strategy:'Tipografia cinética aliada a cortes no beat para retenção máxima nos primeiros segundos.',tools:['after'],delivery:'Vídeo horizontal Full HD finalizado.',media:[{video:'https://drive.google.com/file/d/1k_LgbGzkV57eLqPuIyVjgDekuTVH-z0A/preview'}]},
-  s2t_motion:{index:'20',title:'Stories2Tell',category:'Logo Motion',cover:'img/logo_s2t.png',coverClass:'logo',summary:'Animação de logotipo criada para transmitir a fluidez e essência narrativa da marca.',overview:'Desenvolvimento de assinatura animada (Logo Motion) para a produtora Stories2Tell (antiga selu.).',strategy:'Curvas de animação suaves (easy-ease) que revelam a marca com personalidade e síntese visual.',tools:['after'],delivery:'Vinheta oficial de assinatura para produções audiovisuais.',media:[{video:'https://drive.google.com/file/d/1SNx4_v6jiNMmByZmqjKZhA2Huxn-PEBS/preview'}]},
-  poplug:{index:'21',title:'Álbum Poplug (TresD)',category:'Motion Ilustração',cover:'img/servicos/COBERTURA DE EVENTO.jpg',position:'center',summary:'Animação em motion de ilustração autoral exclusiva para identidade visual de álbum musical.',overview:'Integração entre ilustração digital e pós-produção em After Effects para o lançamento do álbum "Poplug" (TresD).',strategy:'Separação de camadas ilustradas, parallax de cenário e efeitos de iluminação para dar vida à capa em formato vertical.',tools:['after','clipstudio','photoshop'],delivery:'Visualizer vertical 9:16 para plataformas digitais e redes sociais.',media:[{video:'https://drive.google.com/file/d/1emWS4SNqXy9ofdJEM_POvUVsfoyqhtzZ/preview'}]},
-
-  /* ===== ILUSTRAÇÃO EDITORIAL (CARD DA HOME -> ABRE A GALERIA MASONRY) ===== */
-  almirante:{index:'06',title:'Almirante Negro',category:'Ilustração Editorial',placeholder:true,openIllustrations:true,summary:'Um projeto de ilustração editorial e arquivo autoral disposto em galeria Masonry.',overview:'Clique para explorar a página dedicada de ilustrações em layout Masonry (estilo Pinterest) com visualização ampliada e fundo desfocado.',strategy:'A galeria reúne estudos de personagem, ilustração editorial, cenas narrativas e arte-final.',tools:['clipstudio','illustrator','photoshop'],delivery:'Galeria interativa em layout Masonry.',media:[]}
+  /* ===== EDIÇÃO DE VÍDEO & MOTION ===== */
+  shell:{
+    index:'02',
+    title:'Shell',
+    category:'Edição de Vídeo & Motion',
+    cover:'img/portfolio/banners_cards/shell.jpg',
+    position:'center',
+    summary:'Montagem e motion para comunicar projetos, pessoas e movimento dentro da Shell.',
+    overview:'Atuação como assistente de montagem e motion designer em vídeos institucionais da Shell, com foco nos projetos da companhia e na comunicação interna com seus colaboradores.',
+    strategy:'O trabalho seguiu a identidade visual já definida pela própria Shell, desenvolvido durante minha passagem pela Stories2Tell. O ritmo da edição organiza a informação sem perder energia, e os elementos gráficos, cortes e transições trabalham juntos para deixar a narrativa corporativa mais direta e envolvente.',
+    tools:['premiere','after'],
+    delivery:'A entrega final reúne edição, acabamento e motion em peças audiovisuais institucionais.',
+    media:[{video:'https://drive.google.com/file/d/1ILkdwAjzsTZV6SwZE9l4BXx0Bc_hOc4_/preview'},{video:'https://drive.google.com/file/d/1AyevKei0-9TExSF5zS3Qs_K3ttqpz2Qk/preview'}]
+  },
+  au:{
+    index:'05',
+    title:'Academia do Universitário',
+    category:'Edição de Vídeo & Motion',
+    cover:'img/logo_au.png',
+    coverClass:'orange',
+    summary:'Conteúdo audiovisual pensado para autoridade, ritmo e retenção.',
+    overview:'Parceria de produção audiovisual para a Academia do Universitário, incluindo vídeo institucional e peças verticais com foco em empreendedorismo, posicionamento e presença digital.',
+    strategy:'Cortes dinâmicos, legendas e motion organizam as falas e criam pontos de atenção. O formato foi pensado seguindo a estratégia de funil de conversão: primeiro com conteúdos curtos para atrair mais público, chamar atenção e aumentar visualizações e seguidores, deixando os vídeos institucionais e longos do YouTube para o meio e o fundo de funil.',
+    tools:['premiere','after','capcut'],
+    delivery:'A entrega combina peças institucionais e linguagem adaptável a vídeos verticais.',
+    media:[{video:'https://drive.google.com/file/d/1M_F3s7hwAxKjZHBPGNEQXVAiD2IllTVV/preview'},{video:'https://drive.google.com/file/d/1YB57TbKuCFo00IikUmMD8oA3N6b7TgiO/preview'},{image:'img/servicos/REELS - EDIÇAO.jpg'}]
+  },
+  led_globo:{
+    index:'18',
+    title:'Edição de Vídeo LED Globo 2025',
+    category:'Motion Design Premiado',
+    cover:'img/servicos/2da588cac59c65b7f696b55736ee2b0c.jpg',
+    position:'center',
+    summary:'Motion design premiado para a campanha de Bernardo Sarmento no Prêmio LED Globo.',
+    overview:'Auxiliei no motion design premiado da campanha de Bernardo Sarmento, vencedor do Prêmio LED Globo. A animação traduz quase um para um a identidade visual da Globo para sustentar a proposta do ganhador de construir uma narrativa com cara de jornal de fato.',
+    strategy:'A direção foi baseada 100% na identidade que a Globo já aplica, recriada do zero dentro do After Effects para ficar totalmente fiel ao padrão visual da emissora. Animação de curvas, câmera 2.5D e sincronia sonora guiam o espectador com clareza ao longo da história.',
+    tools:['after','illustrator'],
+    delivery:'Três peças de motion design finalizadas para exibição.',
+    media:[{video:'https://drive.google.com/file/d/1qaRoTwM5QhxuSzjGDVvJi9ix1BbfYRcY/preview'},{video:'https://drive.google.com/file/d/1gnj2VW0SWIOUWCqMiY7rtsbiqodZi2w-/preview'},{video:'https://drive.google.com/file/d/1fJCZETNXBbE24Uq-fgQ8FHq1plbvV5Vo/preview'}]
+  },
+  stages:{
+    index:'19',
+    title:'Stages: Motion',
+    tag:'Case de Estudo',
+    category:'Case de Estudo · Motion',
+    cover:'img/servicos/REELS - EDIÇAO.jpg',
+    position:'center',
+    summary:'Case de estudo em motion graphics focado em transições rápidas e ritmo sonoro.',
+    overview:'Peça em motion graphics desenvolvida como case de estudo para a Stages, sem veiculação comercial, explorando transições rápidas e identidade sonora marcante.',
+    strategy:'Tipografia animada combinada com cortes no ritmo da trilha para prender a atenção logo nos primeiros segundos.',
+    tools:['after'],
+    delivery:'Vídeo horizontal Full HD finalizado.',
+    media:[{video:'https://drive.google.com/file/d/1k_LgbGzkV57eLqPuIyVjgDekuTVH-z0A/preview'}]
+  },
+  s2t_motion:{
+    index:'20',
+    title:'Stories2Tell',
+    category:'Logo Motion',
+    cover:'img/logo_s2t.png',
+    coverClass:'logo',
+    summary:'Animação de logotipo criada para transmitir leveza e essência narrativa da produtora.',
+    overview:'Desenvolvimento de assinatura animada (Logo Motion) para a produtora Stories2Tell, antiga selu.',
+    strategy:'Curvas de animação suaves (easy-ease) que revelam a marca com leveza e personalidade.',
+    tools:['after'],
+    delivery:'Vinheta oficial de assinatura para produções audiovisuais.',
+    media:[{video:'https://drive.google.com/file/d/1SNx4_v6jiNMmByZmqjKZhA2Huxn-PEBS/preview'}]
+  },
+  poplug:{
+    index:'21',
+    title:'Álbum Poplug (TresD)',
+    category:'Motion & Ilustração',
+    cover:'img/ilustracoes/POPLUG CAPA_V10_S.BORDA-5.jpg',
+    position:'center',
+    summary:'Criação completa da arte de capa, contracapa, mockups e animação em looping para o Spotify.',
+    overview:'Criação completa da arte do álbum Poplug (TresD), incluindo a ilustração autoral de capa e contracapa, a produção dos mockups e a pós-produção da animação em looping para o Spotify.',
+    strategy:'A identidade foi criada do zero com cores fortes e um roxo predominante, dialogando com o nome Poplug e a referência visual a um pug para trazer a energia da Zona Norte e reforçar a personalidade de um artista independente em lançamento. Tanto a capa e a contracapa quanto a animação em looping foram pensadas com separação de camadas, efeito de parallax no cenário e iluminação marcante.',
+    extraSection:{
+      title:'Peças',
+      position:'before-gallery',
+      text:'Além da capa e da animação para o Spotify, também foram produzidas peças visuais de apoio para representar e divulgar o álbum.'
+    },
+    tools:['after','clipstudio','photoshop'],
+    delivery:'Visualizer em looping para Spotify, ilustração de capa e peças de divulgação do álbum.',
+    media:[
+      {video:'https://drive.google.com/file/d/1emWS4SNqXy9ofdJEM_POvUVsfoyqhtzZ/preview'},
+      {image:'img/ilustracoes/POPLUG CAPA_V10_S.BORDA-5.jpg'},
+      {placeholder:true,kicker:'Mockups do Álbum',title:'Capa, Contracapa & Peças',note:'Espaço reservado para os mockups finais do álbum Poplug (TresD).',ratio:'4:3'}
+    ]
+  }
 };
 
-const projectOrder=['palha','shell','adrienne','memorias','au','almirante','debora','stante'];
+const projectOrder=['palha','shell','adrienne','memorias','au','cabecao','debora','stante'];
 
 const rails=[
-  {title:'IDENTIDADE VISUAL',ids:['palha','memorias','stante','globo','palha_pack','stante_app','memorias_ed']},
+  {title:'IDENTIDADE VISUAL',ids:['palha','cabecao','memorias','stante','globo','palha_pack','stante_app','memorias_ed']},
   {title:'SOCIAL MEDIAS',ids:['adrienne','debora','cpa','aura','adrienne_carro','debora_carro','cpa_carro']},
   {title:'EDIÇÃO DE VÍDEO',ids:['shell','au','led_globo','stages','s2t_motion','poplug']}
 ];
@@ -1389,23 +1670,26 @@ function initTitleAnimations(scopeEl) {
 }
 
 function projectVisual(project,context){
-  if(project.placeholder) return '<div class="editorial-placeholder"><strong>Galeria Masonry · Ver Ilustrações</strong></div>';
+  if(project.placeholder){
+    const badge = project.placeholderBadge || project.tag || 'Em preparação';
+    const title = project.placeholderTitle || project.title;
+    const note = project.placeholderNote || 'Imagens do projeto em preparação.';
+    return `<div class="editorial-placeholder"><span class="ph-badge">● ${badge}</span><strong>${title}</strong><span>${note}</span></div>`;
+  }
   return `<img src="${project.cover}" alt="Capa do projeto ${project.title}" style="object-position:${project.position||'center'}" loading="lazy">`;
 }
 
 function renderHomeProjects(){
   document.getElementById('homeProjectGrid').innerHTML=projectOrder.map((id,i)=>{
     const p=projects[id];
-    const clickHandler=p.openIllustrations?`openIllustrations('main')`:`openProject('${id}','main')`;
-    return `<a class="project-card ${i>1?'reveal-card':''}" href="#${p.openIllustrations?'ilustracoes':'projeto-'+id}" onclick="${clickHandler};return false;"><div class="project-cover ${p.coverClass==='logo'?'logo-cover':p.coverClass==='orange'?'orange-cover':''}"><span class="card-index">${p.index}</span>${projectVisual(p,'home')}</div><div class="card-copy"><h3>${p.title}</h3><span>${p.category}</span></div></a>`;
+    return `<a class="project-card ${i>1?'reveal-card':''}" href="#projeto-${id}" onclick="openProject('${id}','main');return false;"><div class="project-cover ${p.coverClass==='logo'?'logo-cover':p.coverClass==='orange'?'orange-cover':''}"><span class="card-index">${p.index}</span>${projectVisual(p,'home')}</div><div class="card-copy"><h3>${p.title}</h3><span>${p.tag||p.category}</span></div></a>`;
   }).join('');
 }
 
 function renderHomeMarquee(){
   const card=id=>{
     const p=projects[id];
-    const clickHandler=p.openIllustrations?`openIllustrations('main')`:`openProject('${id}','main')`;
-    return `<a class="marquee-card ${p.coverClass==='logo'?'logo-marquee':p.coverClass==='orange'?'orange-marquee':''}" href="#${p.openIllustrations?'ilustracoes':'projeto-'+id}" onclick="${clickHandler};return false;">${projectVisual(p,'marquee')}<div class="marquee-card-copy"><h3>${p.title}</h3><span>${p.category}</span></div></a>`;
+    return `<a class="marquee-card ${p.coverClass==='logo'?'logo-marquee':p.coverClass==='orange'?'orange-marquee':''}" href="#projeto-${id}" onclick="openProject('${id}','main');return false;">${projectVisual(p,'marquee')}<div class="marquee-card-copy"><h3>${p.title}</h3><span>${p.tag||p.category}</span></div></a>`;
   };
   const row=(ids,direction)=>`<div class="marquee-row marquee-row-${direction}"><div class="marquee-group">${ids.map(card).join('')}</div><div class="marquee-group" aria-hidden="true">${ids.map(card).join('')}</div></div>`;
   document.getElementById('homeMarquee').innerHTML=row(projectOrder,'left')+row([...projectOrder].reverse(),'right');
@@ -1648,10 +1932,6 @@ function updateNav(page){
 
 function openProject(id,origin){
   if(!projects[id]) return;
-  if(projects[id].openIllustrations){
-    openIllustrations(origin);
-    return;
-  }
   savedScroll[origin]=window.scrollY;
   projectOrigin=origin;
   renderProject(projects[id]);
@@ -1663,8 +1943,33 @@ function backFromProject(){
   navigate(projectOrigin,{restore:true});
 }
 
+function renderExtraSectionHtml(extra){
+  if(!extra || !extra.title || !extra.text) return '';
+  const ctaHtml = extra.cta
+    ? `<div class="project-link-pill-wrap">
+         <a class="project-link-pill" href="${extra.cta.href || '#'}" target="_blank" rel="noopener noreferrer">
+           <span>${extra.cta.label}</span>
+           <span class="pill-arrow" aria-hidden="true">↗</span>
+         </a>
+       </div>`
+    : '';
+  return `<div class="story-block reveal visible">
+    <h2 data-animate-title>${extra.title}</h2>
+    <p>${extra.text}</p>
+    ${ctaHtml}
+  </div>`;
+}
+
 function renderProject(p){
   document.getElementById('projectKicker').textContent=`${p.index} — ${p.category}`;
+  const tagPill = document.getElementById('projectTagPill');
+  if(p.tag && p.tag !== p.category){
+    tagPill.textContent = p.tag;
+    tagPill.style.display = 'inline-flex';
+  } else {
+    tagPill.textContent = '';
+    tagPill.style.display = 'none';
+  }
   const titleEl = document.getElementById('projectTitle');
   titleEl.textContent = p.title;
   titleEl.classList.remove('is-in', 'is-out');
@@ -1673,13 +1978,51 @@ function renderProject(p){
   document.getElementById('projectOverview').textContent=p.overview;
   document.getElementById('projectStrategy').textContent=p.strategy;
   document.getElementById('projectDeliveryText').textContent=p.delivery;
+
+  const extraBeforeEl = document.getElementById('projectExtraBefore');
+  const extraAfterEl = document.getElementById('projectExtraAfter');
+  if(p.extraSection && p.extraSection.position === 'before-gallery'){
+    extraBeforeEl.innerHTML = renderExtraSectionHtml(p.extraSection);
+    extraBeforeEl.classList.remove('is-hidden');
+  } else {
+    extraBeforeEl.innerHTML = '';
+    extraBeforeEl.classList.add('is-hidden');
+  }
+  if(p.extraSection && p.extraSection.position === 'after-gallery'){
+    extraAfterEl.innerHTML = renderExtraSectionHtml(p.extraSection);
+    extraAfterEl.classList.remove('is-hidden');
+  } else {
+    extraAfterEl.innerHTML = '';
+    extraAfterEl.classList.add('is-hidden');
+  }
+
   const cover=document.getElementById('projectHeroCover');
   cover.className='project-detail-cover'+(p.coverClass?' logo-detail':'');
-  cover.innerHTML=p.placeholder?'<div class="editorial-placeholder"><strong>Material em preparação</strong></div>':`<img src="${p.cover}" alt="Capa do projeto ${p.title}">`;
+  cover.innerHTML=p.placeholder
+    ? `<div class="editorial-placeholder"><span class="ph-badge">● ${p.placeholderBadge||p.tag||'Em preparação'}</span><strong>${p.placeholderTitle||p.title}</strong><span>${p.placeholderNote||'Imagens oficiais em preparação.'}</span></div>`
+    : `<img src="${p.cover}" alt="Capa do projeto ${p.title}">`;
   document.getElementById('projectTools').innerHTML=p.tools.length?p.tools.map(key=>tools[key]?`<span class="tool-chip"><img src="${tools[key].icon}" alt="">${tools[key].name}</span>`:'').join(''):'<span class="tool-chip">Ferramentas a documentar</span>';
   const media=document.getElementById('projectMedia');
   if(!p.media.length){media.innerHTML=`<div class="delivery-empty"><div><h3>Em preparação</h3><p>${p.delivery}</p></div></div>`;return}
-  media.innerHTML=p.media.map((item,i)=>{const data=typeof item==='string'?{image:item}:item;const wide=i===0||data.video;return `<div class="delivery-item ${wide?'wide':''}">${data.video?`<iframe src="${data.video}" title="Vídeo do projeto ${p.title}" allow="autoplay; fullscreen" loading="lazy" allowfullscreen></iframe>`:`<img src="${data.image}" alt="Entrega do projeto ${p.title}" loading="lazy">`}</div>`}).join('');
+  media.innerHTML=p.media.map((item,i)=>{
+    const data=typeof item==='string'?{image:item}:item;
+    const wide=Boolean(data.wide) || (!data.placeholder && (i===0 || data.video));
+    if(data.placeholder){
+      return `<div class="delivery-item ${wide?'wide':''}">
+        <div class="delivery-placeholder">
+          <div class="delivery-ph-top">
+            <span class="delivery-ph-kicker">● ${data.kicker||'Imagem reservada'}</span>
+            ${data.ratio?`<span class="delivery-ph-ratio">${data.ratio}</span>`:''}
+          </div>
+          <div class="delivery-ph-body">
+            <h3>${data.title||'Placeholder de imagem'}</h3>
+            <p>${data.note||''}</p>
+          </div>
+        </div>
+      </div>`;
+    }
+    return `<div class="delivery-item ${wide?'wide':''}">${data.video?`<iframe src="${data.video}" title="Vídeo do projeto ${p.title}" allow="autoplay; fullscreen" loading="lazy" allowfullscreen></iframe>`:`<img src="${data.image}" alt="Entrega do projeto ${p.title}" loading="lazy">`}</div>`;
+  }).join('');
 }
 
 function toggleMenu(){document.getElementById('navList').classList.add('open')}
@@ -1732,7 +2075,8 @@ window.addEventListener('scroll',()=>{
 
 function handleInitialHash(){
   const h=(location.hash||'').toLowerCase();
-  if(h==='#trabalhos') navigate('works',{keepHash:true});
+  if(h==='#home'||h==='') { if(currentPage!=='main') navigate('main',{keepHash:true}); }
+  else if(h==='#trabalhos') navigate('works',{keepHash:true});
   else if(h==='#ilustracoes') openIllustrations('works');
   else if(h==='#sobre') navigate('about',{keepHash:true});
   else if(h==='#duvidas') navigate('faq',{keepHash:true});
@@ -1742,6 +2086,7 @@ function handleInitialHash(){
     if(projects[id]) openProject(id,'works');
   }
 }
+window.addEventListener('hashchange', handleInitialHash);
 
 document.addEventListener('DOMContentLoaded',()=>{
   renderHomeProjects();
