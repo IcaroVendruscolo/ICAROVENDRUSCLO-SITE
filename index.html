@@ -929,27 +929,63 @@ p{font-weight:400}
 .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;margin-top:38px}.contact-links{display:flex;flex-direction:column;gap:12px}.contact-link{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid var(--line);border-radius:18px;background:var(--white);text-decoration:none;color:var(--ink);transition:.3s}.contact-link:hover{border-color:var(--orange);transform:translateX(5px)}.contact-link svg{width:23px;height:23px;color:var(--orange);flex:none}.contact-link small{display:block;color:var(--muted);font-size:.7rem}.contact-link strong{font-size:.84rem;overflow-wrap:anywhere}
 .contact-form{background:var(--white);border-radius:30px;padding:35px;border:1px solid var(--line)}.field{margin-bottom:18px}.field label{display:block;font-size:.75rem;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--paper);color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}.field textarea{min-height:130px;resize:vertical}
 
-/* Project detail */
-.project-detail-page{padding-top:76px}.project-detail-hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff}.project-detail-copy{padding:74px max(5vw,40px);display:flex;flex-direction:column;justify-content:center}.project-back{align-self:flex-start;margin-bottom:54px;background:transparent;border:0;color:#fff;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:700}.project-back span{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.35);border-radius:50%}.project-kicker-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}.project-kicker{color:var(--orange);font-size:.75rem;font-weight:700;margin-bottom:0}.project-tag-pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:9999px;background:rgba(255,92,26,.16);border:1px solid rgba(255,92,26,.45);color:#ff8a5b;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.project-detail-copy h1{font-size:clamp(3.7rem,7.4vw,8rem);max-width:760px}.project-detail-copy>p{color:#aaa;max-width:530px;margin-top:22px}.project-detail-cover{min-height:570px;background:var(--orange);overflow:hidden}.project-detail-cover img{width:100%;height:100%;object-fit:cover;display:block}.project-detail-cover.logo-detail img{object-fit:contain;padding:25%;background:var(--orange)}
-.project-story{padding:80px 0}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}.story-block{padding-top:22px;border-top:1px solid var(--line)}.story-block h2{font-size:clamp(2rem,3.8vw,3.7rem);margin-bottom:24px}.story-block p{color:var(--muted);line-height:1.85}.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.tool-chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:var(--white);font-size:.76rem;font-weight:600}.tool-chip img{width:21px;height:21px;object-fit:contain}
-.story-extra{margin-top:56px}.story-extra.is-hidden{display:none}.story-extra .story-block{max-width:860px}.story-extra-after{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}.story-extra-after.is-hidden{display:none}.story-extra-after .story-block{padding-top:0;border-top:0;max-width:860px}
-.project-link-pill-wrap{margin-top:26px}
-.project-link-pill{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:9999px;background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);font-family:Poppins,sans-serif;font-size:.86rem;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),background .28s ease,border-color .28s ease,color .28s ease,box-shadow .3s ease}
+/* Project detail — Hero compacto padronizado + área de textos enxuta */
+.project-detail-page{padding-top:76px}
+.project-detail-hero{height:clamp(400px,56vh,520px);max-height:520px;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff;overflow:hidden}
+.project-detail-copy{height:100%;min-height:0;padding:34px max(4.5vw,36px) 40px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.project-back{align-self:flex-start;margin-bottom:20px;background:transparent;border:0;color:#fff;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:.86rem;transition:color .25s,transform .25s}
+.project-back:hover{color:var(--orange);transform:translateX(-3px)}
+.project-back span{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:50%;transition:border-color .25s,background .25s}
+.project-back:hover span{border-color:var(--orange);background:var(--orange);color:#fff}
+.project-kicker-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.project-kicker{color:var(--orange);font-size:.74rem;font-weight:700;margin-bottom:0}
+.project-tag-pill{display:inline-flex;align-items:center;padding:3px 11px;border-radius:9999px;background:rgba(255,92,26,.16);border:1px solid rgba(255,92,26,.45);color:#ff8a5b;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.project-detail-copy h1{font-size:clamp(2.5rem,5vw,5rem);line-height:.94;max-width:640px}
+.project-detail-copy>p{color:#b5b2ac;font-size:.94rem;line-height:1.55;max-width:520px;margin-top:14px}
+.project-detail-cover{height:100%;width:100%;min-height:0;background:#1a1a1a;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.project-detail-cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.project-detail-cover.logo-detail{background:#141414;padding:36px 48px}
+.project-detail-cover.orange-detail{background:var(--orange);padding:36px 48px}
+.project-detail-cover.logo-detail img,.project-detail-cover.orange-detail img{width:auto;height:auto;max-width:78%;max-height:240px;object-fit:contain;padding:0}
+.project-detail-cover.contain-detail{padding:24px 36px}
+.project-detail-cover.contain-detail img{width:auto;height:auto;max-width:100%;max-height:min(390px,100%);object-fit:contain;border-radius:14px;box-shadow:0 18px 42px rgba(17,17,17,.14)}
+.project-story{padding:52px 0 56px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.story-block{padding-top:18px;border-top:1px solid var(--line)}
+.story-block h2{font-size:clamp(1.85rem,3.1vw,2.85rem);line-height:.98;margin-bottom:14px}
+.story-block p{color:var(--muted);font-size:.95rem;line-height:1.62;max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tool-chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--white);font-size:.75rem;font-weight:600}
+.tool-chip img{width:19px;height:19px;object-fit:contain}
+.story-extra{margin-top:36px}.story-extra.is-hidden{display:none}.story-extra .story-block{max-width:65ch}
+.story-extra-after{margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}.story-extra-after.is-hidden{display:none}.story-extra-after .story-block{padding-top:0;border-top:0;max-width:65ch}
+.project-link-pill-wrap{margin-top:20px}
+.project-link-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:9999px;background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);font-family:Poppins,sans-serif;font-size:.85rem;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),background .28s ease,border-color .28s ease,color .28s ease,box-shadow .3s ease}
 .project-link-pill .pill-arrow{display:inline-block;font-size:.98rem;line-height:1;transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .project-link-pill:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-3px);box-shadow:0 14px 32px rgba(255,92,26,.28)}
 .project-link-pill:hover .pill-arrow{transform:translate(3px,-3px)}
 .project-link-pill:focus-visible{outline:3px solid rgba(255,92,26,.45);outline-offset:4px}
-.delivery{padding:80px 0 110px;background:var(--white)}.delivery-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.delivery-head h2{font-size:clamp(2.7rem,5vw,5rem)}.delivery-head p{max-width:390px;color:var(--muted)}.delivery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.delivery-item{border-radius:25px;overflow:hidden;background:var(--soft);min-height:360px}.delivery-item.wide{grid-column:1/-1;min-height:560px}.delivery-item img{width:100%;height:100%;display:block;object-fit:cover}.delivery-item iframe{width:100%;height:100%;min-height:520px;border:0;display:block}.delivery-empty{grid-column:1/-1;min-height:480px;border-radius:28px;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;padding:40px}.delivery-empty div{max-width:500px}.delivery-empty h3{font-size:clamp(2.4rem,5vw,5rem);margin-bottom:16px}.delivery-empty p{color:#aaa}
-.delivery-placeholder{width:100%;height:100%;min-height:360px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;background:repeating-linear-gradient(-38deg,rgba(17,17,17,.035) 0 2px,transparent 2px 24px),linear-gradient(145deg,#f5f2eb 0%,#eae4d9 100%);border:1.5px dashed rgba(17,17,17,.22);border-radius:25px;color:var(--ink);position:relative;overflow:hidden}
-.delivery-item.wide .delivery-placeholder{min-height:440px}
+.delivery{padding:52px 0 76px;background:var(--white)}
+.delivery-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.delivery-head h2{font-size:clamp(2.1rem,4vw,3.6rem)}
+.delivery-head p{max-width:400px;font-size:.92rem;line-height:1.55;color:var(--muted)}
+.delivery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.delivery-item{border-radius:24px;overflow:hidden;background:var(--soft);min-height:340px}
+.delivery-item.wide{grid-column:1/-1;min-height:500px}
+.delivery-item img{width:100%;height:100%;display:block;object-fit:cover}
+.delivery-item iframe{width:100%;height:100%;min-height:500px;border:0;display:block}
+.delivery-empty{grid-column:1/-1;min-height:420px;border-radius:26px;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;padding:36px}
+.delivery-empty div{max-width:500px}.delivery-empty h3{font-size:clamp(2.2rem,4.5vw,4.2rem);margin-bottom:14px}.delivery-empty p{color:#aaa}
+.delivery-placeholder{width:100%;height:100%;min-height:340px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;background:repeating-linear-gradient(-38deg,rgba(17,17,17,.035) 0 2px,transparent 2px 24px),linear-gradient(145deg,#f5f2eb 0%,#eae4d9 100%);border:1.5px dashed rgba(17,17,17,.22);border-radius:24px;color:var(--ink);position:relative;overflow:hidden}
+.delivery-item.wide .delivery-placeholder{min-height:400px}
 .delivery-placeholder::after{content:'';position:absolute;width:220px;height:220px;border-radius:50%;border:32px solid rgba(255,92,26,.12);right:-64px;bottom:-72px;pointer-events:none}
 .delivery-ph-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:2}
 .delivery-ph-kicker{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:9999px;background:rgba(255,92,26,.1);border:1px solid rgba(255,92,26,.26);color:var(--orange);font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 .delivery-ph-ratio{font-size:.68rem;font-weight:600;color:var(--muted)}
 .delivery-ph-body{position:relative;z-index:2;max-width:440px}
-.delivery-ph-body h3{font-size:clamp(1.65rem,2.8vw,2.5rem);line-height:.96;margin-bottom:8px;color:var(--ink)}
+.delivery-ph-body h3{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:.96;margin-bottom:8px;color:var(--ink)}
 .delivery-ph-body p{font-size:.86rem;color:var(--muted);line-height:1.55}
-.project-cta{padding:95px 0;background:var(--orange);color:#fff;text-align:center}.project-cta h2{font-size:clamp(2.7rem,6vw,6rem);max-width:850px;margin:0 auto 32px}.project-cta .btn{background:#fff;color:var(--ink)}
+.project-cta{padding:80px 0;background:var(--orange);color:#fff;text-align:center}.project-cta h2{font-size:clamp(2.4rem,5.2vw,4.8rem);max-width:820px;margin:0 auto 28px}.project-cta .btn{background:#fff;color:var(--ink)}
 
 /* Footer */
 .site-footer{padding:34px 0;border-top:1px solid var(--line);background:var(--paper)}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px;color:var(--muted);font-size:.72rem}.footer-logo{font:800 1rem Quinn,sans-serif;color:var(--ink)}.footer-logo span{color:var(--orange)}
@@ -1024,20 +1060,27 @@ p{font-weight:400}
   .about-row,.career-grid{grid-template-columns:1fr;gap:28px;padding:28px 0}
   .about-row:nth-child(2) .life-collage{order:2}
   .life-photo:first-child{min-height:310px}
-  .contact-grid,.story-grid{grid-template-columns:1fr}
+  .contact-grid,.story-grid{grid-template-columns:1fr;gap:28px}
   .contact-form{padding:24px}
-  .project-detail-hero{grid-template-columns:1fr}
-  .project-detail-copy{padding:55px 20px}
-  .project-back{margin-bottom:42px}
-  .project-detail-cover{min-height:430px}
-  .project-story{padding:60px 0}
-  .delivery{padding:60px 0 80px}
-  .delivery-head{align-items:flex-start;flex-direction:column}
+  .project-detail-page{padding-top:66px}
+  .project-detail-hero{grid-template-columns:1fr;height:auto;max-height:none}
+  .project-detail-copy{padding:28px 20px 30px}
+  .project-back{margin-bottom:16px}
+  .project-detail-copy h1{font-size:clamp(2.2rem,9.5vw,3.2rem)}
+  .project-detail-copy>p{font-size:.9rem;margin-top:10px}
+  .project-detail-cover{height:290px;max-height:310px;min-height:0}
+  .project-detail-cover.contain-detail{padding:18px 20px}
+  .project-detail-cover.contain-detail img{max-height:254px}
+  .project-story{padding:36px 0 42px}
+  .story-extra{margin-top:28px}
+  .delivery{padding:40px 0 56px}
+  .delivery-head{align-items:flex-start;flex-direction:column;margin-bottom:22px}
   .delivery-grid{grid-template-columns:1fr}
-  .delivery-item,.delivery-item.wide{grid-column:auto;min-height:300px}
-  .delivery-item iframe{min-height:300px}
+  .delivery-item,.delivery-item.wide{grid-column:auto;min-height:280px}
+  .delivery-item iframe{min-height:280px}
+  .story-extra-after{margin-top:32px;padding-top:20px}
   .footer-inner{align-items:flex-start;flex-direction:column}
-  .project-cta{padding:75px 20px}
+  .project-cta{padding:64px 20px}
 }
 @media(max-width:480px){
   .home-grid{grid-template-columns:1fr 1fr}
@@ -1379,7 +1422,7 @@ const projects = {
     delivery:'Embalagens de polvilho doce e salgado, sacola ecológica, selo ilustrado e campanha de lançamento.',
     media:['img/portfolio/globo_logo_verde.png','img/portfolio/globo_embalagem_polvilho.jpg','img/portfolio/globo_embalagens_floating.jpg','img/portfolio/globo_logo_amarelo.png','img/portfolio/globo_mascote_selo.png','img/portfolio/globo_sacola.jpg','img/portfolio/globo_merchandising.jpg']
   },
-  palha_pack:{index:'10',title:'Palha — Packaging',category:'Identidade & Embalagem',cover:'img/portfolio/palha-das-maias/MOCKUP_1.jpg',position:'center',summary:'Sistema de caixas, cintas e kits presenteáveis com padronagem proprietária.',overview:'Desdobramento da identidade visual da Palha das Maias focado na experiência de unboxing, padronagens geométricas e papelaria de produto.',strategy:'Desdobramos a identidade focando na experiência de unboxing, nas padronagens geométricas e na papelaria, combinando o marrom cacau com o rosa pastel para destacar o produto artesanal vendido e distribuído tanto em eventos quanto no delivery.',tools:['illustrator','photoshop'],delivery:'Caixas de presente, kits de doces, fachada e embalagens individuais.',media:['img/portfolio/palha-das-maias/MOCKUP_1.jpg','img/portfolio/palha-das-maias/MOCKUP_5.jpg','img/portfolio/palha-das-maias/MOCKUP_3.jpg','img/portfolio/palha-das-maias/MOCKUP_7.jpg','img/portfolio/palha-das-maias/MOCKUP_9.jpg']},
+  palha_pack:{index:'10',title:'Palha — Packaging',category:'Identidade & Embalagem',cover:'img/portfolio/palha-das-maias/MOCKUP_1.jpg',heroCoverMode:'contain',heroCoverBg:'#fd7c9d',position:'center',summary:'Sistema de caixas, cintas e kits presenteáveis com padronagem proprietária.',overview:'Desdobramento da identidade visual da Palha das Maias focado na experiência de unboxing, padronagens geométricas e papelaria de produto.',strategy:'Desdobramos a identidade focando na experiência de unboxing, nas padronagens geométricas e na papelaria, combinando o marrom cacau com o rosa pastel para destacar o produto artesanal vendido e distribuído tanto em eventos quanto no delivery.',tools:['illustrator','photoshop'],delivery:'Caixas de presente, kits de doces, fachada e embalagens individuais.',media:['img/portfolio/palha-das-maias/MOCKUP_1.jpg','img/portfolio/palha-das-maias/MOCKUP_5.jpg','img/portfolio/palha-das-maias/MOCKUP_3.jpg','img/portfolio/palha-das-maias/MOCKUP_7.jpg','img/portfolio/palha-das-maias/MOCKUP_9.jpg']},
   stante_app:{index:'11',title:'Stante — UI & App',category:'Identidade Digital',cover:'img/portfolio/Stante/Mockup_3.jpg',position:'center',summary:'Identidade visual aplicada à experiência mobile e catálogo pessoal de filmes.',overview:'Construção do visual do aplicativo e site Stante, do ícone até a tela inicial e a interface de navegação, usando o vermelho vibrante em contraste com telas escuras inspiradas na estética da Netflix para destacar as vitrines de títulos.',strategy:'A estratégia partiu da necessidade de conseguir me encontrar dentro da minha própria coleção de livros e filmes, funcionando como uma biblioteca pessoal para localizar exatamente onde cada título está guardado.',tools:['figma','illustrator'],delivery:'Telas principais do aplicativo, ícone mobile e apresentações multi-device.',media:['img/portfolio/Stante/Mockup_3.jpg','img/portfolio/Stante/mockup_2.jpg','img/portfolio/Stante/mockup_1.jpg','img/portfolio/Stante/mockups_varios_celulares.jpg']},
   memorias_ed:{index:'12',title:'Memória — Editorial',tag:'Case de Estudo',category:'Design Editorial',cover:'img/portfolio/memorias-nas-calçadas/capa_livro.jpg',position:'center',summary:'Projeto gráfico e diagramação de livro turístico sobre histórias e calçadas do Rio.',overview:'Concepção editorial, capa, miolo e sistema tipográfico do livro Memória nas Calçadas, usando o azul institucional em diálogo com a sinalização urbana do Rio de Janeiro para organizar mapas, fotografias e relatos históricos da cidade.',strategy:'A identidade traz conforto visual com a aplicação do azul e do grafismo do quebra-cabeça, dando mais textura e ritmo ao livro, que funciona tanto impresso quanto em e-book.',tools:['illustrator','photoshop'],delivery:'Capa dura, páginas internas diagramadas, kit de papelaria e catálogo.',media:['img/portfolio/memorias-nas-calçadas/capa_livro.jpg','img/portfolio/memorias-nas-calçadas/livro_aberto.jpg','img/portfolio/memorias-nas-calçadas/LOGO PRINCIPAL_H_C.jpg','img/portfolio/memorias-nas-calçadas/logo-e-cor.jpg']},
 
@@ -1997,10 +2040,14 @@ function renderProject(p){
   }
 
   const cover=document.getElementById('projectHeroCover');
-  cover.className='project-detail-cover'+(p.coverClass?' logo-detail':'');
+  const coverMod = p.heroCoverMode==='contain'
+    ? ' contain-detail'
+    : (p.coverClass==='orange' ? ' orange-detail' : (p.coverClass==='logo' ? ' logo-detail' : ''));
+  cover.className='project-detail-cover'+coverMod;
+  cover.style.background = p.heroCoverBg || '';
   cover.innerHTML=p.placeholder
     ? `<div class="editorial-placeholder"><span class="ph-badge">● ${p.placeholderBadge||p.tag||'Em preparação'}</span><strong>${p.placeholderTitle||p.title}</strong><span>${p.placeholderNote||'Imagens oficiais em preparação.'}</span></div>`
-    : `<img src="${p.cover}" alt="Capa do projeto ${p.title}">`;
+    : `<img src="${p.cover}" alt="Capa do projeto ${p.title}" style="object-position:${p.position||'center'}">`;
   document.getElementById('projectTools').innerHTML=p.tools.length?p.tools.map(key=>tools[key]?`<span class="tool-chip"><img src="${tools[key].icon}" alt="">${tools[key].name}</span>`:'').join(''):'<span class="tool-chip">Ferramentas a documentar</span>';
   const media=document.getElementById('projectMedia');
   if(!p.media.length){media.innerHTML=`<div class="delivery-empty"><div><h3>Em preparação</h3><p>${p.delivery}</p></div></div>`;return}
