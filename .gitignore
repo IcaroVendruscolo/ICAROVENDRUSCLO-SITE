@@ -1,0 +1,24 @@
+# Dependências e arquivos de build do Figma Make / Vite antigo
+node_modules/
+dist/
+.pnpm-store/
+.figma/
+src/
+guidelines/
+plans/
+OLDS/
+.vscode/
+.mise.toml
+package.json
+pnpm-lock.yaml
+postcss.config.mjs
+vite.config.ts
+index.tsx
+README.md
+*.psd
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

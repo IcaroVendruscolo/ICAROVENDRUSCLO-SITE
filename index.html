@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfólio de Icaro Vendruscolo — design, identidade visual, ilustração, edição de vídeo, motion e direção audiovisual.">
+<title>I.VENDRUSCOLO — Design & Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{
+  font-family:Quinn;
+  src:url('fonts/Quinn-Bold.ttf') format('truetype');
+  font-weight:700 900;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --orange:#ff5c1a;
+  --orange-dark:#df430b;
+  --paper:#f7f4ee;
+  --white:#fff;
+  --ink:#111;
+  --muted:#6d6a66;
+  --line:rgba(17,17,17,.13);
+  --soft:#ece8e1;
+  --radius:26px;
+  --shadow:0 22px 60px rgba(32,22,16,.12);
+  --container-w:min(1220px,calc(100% - 80px));
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Poppins,sans-serif;font-weight:400;line-height:1.65;overflow-x:hidden}
+body.lightbox-open{overflow:hidden}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+::selection{background:var(--orange);color:#fff}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:10px}
+h1,h2,h3,h4,h5,h6,.title-font{font-family:Quinn,sans-serif;font-weight:800;letter-spacing:-1px;line-height:.98}
+p{font-weight:400}
+.page{display:none;min-height:100vh;padding-top:76px}.page.active{display:block}
+.container{width:var(--container-w);margin-inline:auto}
+.section-title{font-size:clamp(2.7rem,6vw,5.7rem);max-width:900px;margin-top:0;text-transform:uppercase}
+.section-intro{max-width:590px;color:var(--muted);font-size:.98rem;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 23px;border:1px solid transparent;border-radius:999px;text-decoration:none;cursor:pointer;font-family:Poppins,sans-serif;font-weight:700;text-transform:none;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,background .3s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 12px 28px rgba(255,92,26,.25)}
+.btn-primary:hover{background:var(--orange-dark);box-shadow:0 18px 36px rgba(255,92,26,.32)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.icon-btn{width:46px;height:46px;border:1.5px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.3s cubic-bezier(.16,1,.3,1);box-shadow:0 8px 22px rgba(17,17,17,.06)}
+.icon-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-2px) scale(1.05);box-shadow:0 12px 28px rgba(255,92,26,.28)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* =====================================================================
+   6. SISTEMA DE ANIMAÇÃO PARA TÍTULOS PRINCIPAIS (MOTION SPEC 60FPS)
+   - Word-by-word splitting (<span class="title-word" style="display:inline-block">)
+   - Entrada: stagger 42ms (~2.5 frames @ 60fps), cubic-bezier(0.22, 1, 0.36, 1),
+     blur(12px) -> blur(0px), translateY(24px) -> translateY(0), opacity 0 -> 1
+   - Saída (FIFO): stagger 33ms (2 frames @ 60fps), cubic-bezier(0.7, 0, 0.84, 0),
+     blur(0px) -> blur(18px), translateY(0) -> translateY(-16px), opacity 1 -> 0
+   ===================================================================== */
+.title-word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(24px);
+  filter:blur(12px);
+  will-change:transform,filter,opacity;
+  transition:
+    transform .62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity .52s cubic-bezier(0.22, 1, 0.36, 1),
+    filter .58s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay:calc(var(--w-idx, 0) * 42ms);
+}
+.title-anim.is-in .title-word{
+  opacity:1;
+  transform:translateY(0);
+  filter:blur(0px);
+}
+.title-anim.is-out .title-word{
+  opacity:0;
+  transform:translateY(-16px);
+  filter:blur(18px);
+  transition:
+    transform .26s cubic-bezier(0.7, 0, 0.84, 0),
+    opacity .22s cubic-bezier(0.7, 0, 0.84, 0),
+    filter .26s cubic-bezier(0.7, 0, 0.84, 0);
+  transition-delay:calc(var(--w-idx, 0) * 33ms);
+}
+
+/* Header (mesmo container-w da Hero e dos Cards) */
+.site-header{position:fixed;inset:0 0 auto;z-index:1000;height:76px;display:flex;align-items:center;transition:background .35s,box-shadow .35s}
+.site-header.scrolled{background:rgba(247,244,238,.92);backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--line)}
+.header-inner{width:var(--container-w);margin-inline:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 1.35rem/1 Quinn,sans-serif;letter-spacing:-.5px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.logo span{color:var(--orange)}
+.logo-sub{font:800 1.05rem/1 Quinn,sans-serif;letter-spacing:-.5px;color:var(--ink);opacity:.88;padding-left:10px;border-left:1.5px solid var(--line)}
+.nav-list{display:flex;align-items:center;gap:33px;list-style:none}
+.nav-link{position:relative;color:var(--muted);font-size:.84rem;font-weight:600;text-decoration:none;border:0;background:transparent;cursor:pointer;padding:8px 0}
+.nav-link:hover,.nav-link.active{color:var(--ink)}
+.nav-link::after{content:'';position:absolute;left:0;right:100%;bottom:1px;height:2px;background:var(--orange);transition:right .3s}
+.nav-link.active::after,.nav-link:hover::after{right:0}
+.nav-plus{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:3px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;line-height:1}
+.menu-toggle,.menu-close{display:none;background:transparent;border:0;color:var(--ink);cursor:pointer}
+.menu-toggle span{display:block;width:24px;height:2px;background:currentColor;margin:5px 0}
+
+/* Hero — Alinhado exatamente à mesma linha guia vertical esquerda do Header e da grade de cards */
+.home-page{padding-top:0}
+.hero{height:min(760px,100vh);min-height:620px;position:relative;overflow:hidden;display:flex;align-items:flex-end;background:var(--paper)}
+.hero-circle{position:absolute;z-index:0;width:370px;height:370px;border-radius:50%;background:var(--orange);left:74%;top:51%;transform:translate(-50%,-50%);will-change:transform,width,height}
+.hero-grid{width:var(--container-w);height:100%;margin-inline:auto;padding:120px 0 0;display:grid;grid-template-columns:1.12fr .88fr;align-items:end;position:relative;z-index:2}
+.hero-copy{align-self:center;padding-bottom:60px;min-width:0;position:relative;z-index:1}
+.hero-name{font-size:clamp(4.7rem,9.2vw,9.4rem);white-space:nowrap;line-height:.82;letter-spacing:-1px}
+.hero-role{font:800 clamp(2.35rem,4.8vw,4.9rem)/.92 Quinn,sans-serif;letter-spacing:1px;margin-top:18px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-portrait-wrap{height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative;z-index:4;transform:translateX(-40px)}
+.hero-portrait{height:96%;width:min(650px,118%);max-width:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 20px 28px rgba(30,15,5,.16));transform:scale(1.15);transform-origin:center bottom}
+
+/* Home projects */
+.home-projects{position:relative;z-index:6;margin-top:-150px;padding:0 0 115px;background:linear-gradient(to bottom,transparent 0 155px,var(--white) 155px)}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px}
+.project-card{display:block;color:var(--ink);text-decoration:none;min-width:0;cursor:pointer}
+.project-card.reveal-card{opacity:0;transform:translateY(56px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.project-card.reveal-card.visible{opacity:1;transform:none}
+.project-card:nth-child(even).reveal-card{transition-delay:.1s}
+.project-cover{position:relative;aspect-ratio:16/7;border-radius:28px 28px 0 0;overflow:hidden;background:var(--soft);isolation:isolate;box-shadow:0 16px 42px rgba(32,22,16,.1)}
+.project-cover img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.project-cover.logo-cover img{object-fit:contain;padding:23%;background:#141414}
+.project-cover.orange-cover img{object-fit:contain;padding:22%;background:var(--orange)}
+.project-card:hover .project-cover img{transform:scale(1.055)}
+.project-card:hover .project-cover{box-shadow:var(--shadow)}
+.card-index{position:absolute;top:14px;left:14px;z-index:2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(247,244,238,.9);color:var(--ink);font-size:.68rem;font-weight:700}
+.card-copy{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-top:13px}
+.card-copy h3{font-size:1.2rem}.card-copy span{color:var(--muted);font-size:.68rem;text-align:right;max-width:130px}
+.editorial-placeholder{width:100%;height:100%;display:grid;place-items:end start;padding:22px;background:linear-gradient(145deg,#121212,#292929);color:#fff;position:relative;overflow:hidden}
+.editorial-placeholder::before{content:'';position:absolute;width:190px;height:190px;border:38px solid var(--orange);border-radius:50%;right:-48px;top:-40px}
+.editorial-placeholder strong{font:800 1.35rem/.95 Quinn,sans-serif;letter-spacing:-.5px;position:relative;z-index:2;max-width:150px}
+
+/* Selected work marquee */
+.selected-marquee{padding:105px 0 96px;background:var(--ink);color:#fff;overflow:hidden}
+.selected-marquee-head{display:flex;align-items:end;justify-content:space-between;gap:36px;margin-bottom:48px}
+.selected-marquee-head h2{font-size:clamp(3rem,6vw,6rem);letter-spacing:-.07px}
+.selected-marquee-head p{max-width:420px;color:#a8a8a8;text-align:right}
+.marquee-row{display:flex;width:max-content;will-change:transform}
+.marquee-row-left{animation:selectedMarqueeLeft 42s linear infinite}
+.marquee-row-right{animation:selectedMarqueeRight 46s linear infinite;margin-top:18px}
+.marquee-row:hover{animation-play-state:paused}
+.marquee-group{display:flex;gap:18px;padding-right:18px}
+.marquee-card{position:relative;flex:none;width:clamp(280px,31vw,470px);aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#272727;color:#fff;text-decoration:none}
+.marquee-card img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.marquee-card.logo-marquee img{object-fit:contain;padding:20%;background:#1a1a1a}
+.marquee-card.orange-marquee img{object-fit:contain;padding:20%;background:var(--orange)}
+.marquee-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.86))}
+.marquee-card:hover img{transform:scale(1.05)}
+.marquee-card-copy{position:absolute;z-index:2;left:20px;right:20px;bottom:17px;display:flex;align-items:end;justify-content:space-between;gap:20px}
+.marquee-card-copy h3{font-size:1.2rem}.marquee-card-copy span{font-size:.68rem;color:#d0d0d0;text-align:right}
+@keyframes selectedMarqueeLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes selectedMarqueeRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* Clients */
+.clients-strip{padding:65px 0 100px;background:var(--white)}
+.clients-label{text-align:center;color:var(--muted);font-size:.72rem;font-weight:700;margin-bottom:24px}
+.clients-pill{display:flex;align-items:center;justify-content:space-around;gap:34px;flex-wrap:wrap;padding:30px 44px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.clients-pill img{max-width:100px;height:34px;object-fit:contain;filter:grayscale(1);opacity:.55;transition:.35s}.clients-pill img:hover{filter:none;opacity:1}
+
+/* Generic page hero (sem eyebrows, topo compensado) */
+.page-hero{padding:56px 0 44px;position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;width:310px;height:310px;border-radius:50%;background:var(--orange);right:-120px;top:-150px;z-index:-1}
+.page-hero .section-intro{font-size:1.04rem}
+
+/* =====================================================================
+   3. ABA TRABALHOS (ESPAÇAMENTO COMPACTO, SEM OVERLAP TRANSPARENTE,
+   SEM BADGES DE QUANTIDADE E SEM EYEBROW)
+   ===================================================================== */
+.works-top-bar{
+  padding:28px 0 14px;
+  border-bottom:1.5px dashed rgba(17,17,17,.16);
+  margin-bottom:4px;
+}
+.works-top-inner{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+}
+.works-sketch-brand{
+  font:800 clamp(2.2rem,4.3vw,3.6rem)/.92 Quinn,sans-serif;
+  letter-spacing:-1px;
+  color:var(--ink);
+  text-transform:uppercase;
+}
+.works-sketch-brand span{color:var(--orange)}
+.works-sketch-sub{
+  font-size:.82rem;
+  color:var(--muted);
+  max-width:440px;
+  text-align:right;
+}
+
+.works-content{padding:4px 0 90px}
+
+/* Seção de Carrossel com ritmo vertical compacto */
+.work-rail-section{
+  position:relative;
+  margin-top:34px;
+  padding-top:4px;
+  isolation:isolate;
+}
+.work-rail-section:first-child{
+  margin-top:18px;
+}
+
+/* Título gigante limpo atrás dos cards (z-index: 0, sem eco transparente por cima dos cards) */
+.rail-backdrop-wrap{
+  position:relative;
+  z-index:0;
+  margin-bottom:-18px;
+  padding-left:4px;
+  pointer-events:none;
+  user-select:none;
+}
+.rail-backdrop-title{
+  font-family:Quinn,sans-serif;
+  font-weight:800;
+  font-size:clamp(4.2rem,10.6vw,9.6rem);
+  line-height:.88;
+  letter-spacing:-1px;
+  text-transform:uppercase;
+  color:var(--ink);
+  white-space:nowrap;
+}
+
+/* Container da trilha (z-index: 2 superior ao título, cards 100% opacos sem vazamento) */
+.rail-stage{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+}
+.work-rail{
+  display:flex;
+  gap:18px;
+  overflow-x:auto;
+  overflow-y:visible;
+  scroll-snap-type:x mandatory;
+  padding:14px 68px 18px 8px;
+  margin:0 -8px;
+  width:100%;
+  scrollbar-width:none;
+  scroll-behavior:smooth;
+}
+.work-rail::-webkit-scrollbar{display:none}
+
+/* Seta circular lateral (→) */
+.rail-side-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-52%);
+  z-index:30;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:1.8px solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(17,17,17,.14);
+  transition:transform .3s cubic-bezier(.16,1,.3,1),background .25s,color .25s,border-color .25s,opacity .25s;
+}
+.rail-side-btn svg{
+  width:21px;
+  height:21px;
+  stroke-width:2.3;
+}
+.rail-side-btn:hover{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#fff;
+  transform:translateY(-52%) scale(1.08);
+}
+.rail-side-btn.next{
+  right:-18px;
+}
+.rail-side-btn.prev{
+  left:-18px;
+  opacity:0;
+  pointer-events:none;
+}
+.rail-stage.is-scrolled .rail-side-btn.prev{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* Cards verticais 100% opacos (isolation: isolate + z-index superior) */
+.work-card-shell{
+  flex:0 0 212px;
+  width:212px;
+  height:298px;
+  scroll-snap-align:start;
+  position:relative;
+  z-index:2;
+  isolation:isolate;
+  transition:flex-basis .52s cubic-bezier(.16,1,.3,1),width .52s cubic-bezier(.16,1,.3,1);
+}
+.work-card-shell:hover,.work-card-shell:focus-within{z-index:25}
+.work-card{
+  position:absolute;
+  inset:0 auto auto 0;
+  width:212px;
+  height:298px;
+  border-radius:26px;
+  overflow:hidden;
+  background:#171717;
+  isolation:isolate;
+  color:#fff;
+  text-decoration:none;
+  cursor:pointer;
+  border:1.5px solid rgba(17,17,17,.14);
+  box-shadow:0 14px 34px rgba(24,18,12,.12);
+  transition:width .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1),box-shadow .55s,border-color .35s;
+}
+.work-card img{
+  width:100%;
+  height:100%;
+  display:block;
+  background:#171717;
+  object-fit:cover;
+  transition:transform .6s cubic-bezier(.16,1,.3,1),filter .45s;
+}
+.work-card.logo-work img{object-fit:contain;padding:25%;background:#171717}
+.work-card.orange-work img{object-fit:contain;padding:24%;background:var(--orange)}
+.work-card::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.04) 0%,transparent 35%,rgba(0,0,0,.88) 100%);
+}
+.work-card-badge{
+  position:absolute;
+  top:14px;
+  left:14px;
+  z-index:3;
+  padding:4px 10px;
+  border-radius:999px;
+  background:#f7f4ee;
+  color:var(--ink);
+  font-size:.64rem;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.work-card-copy{
+  position:absolute;
+  z-index:3;
+  left:18px;
+  right:18px;
+  bottom:17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:14px;
+}
+.work-card-copy>div{
+  flex:1;
+  min-width:0;
+}
+.work-card-copy h3{
+  font-size:1.16rem;
+  line-height:1.04;
+  letter-spacing:-.5px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+.work-card-copy p{
+  font-size:.72rem;
+  color:#e0ddd7;
+  opacity:0;
+  max-height:0;
+  overflow:hidden;
+  transform:translateY(6px);
+  transition:opacity .35s,transform .35s,max-height .35s;
+}
+.work-card-arrow{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);
+  display:grid;
+  place-items:center;
+  font-size:.82rem;
+  flex:none;
+  transition:background .3s,border-color .3s,transform .3s;
+}
+
+@media(hover:hover) and (pointer:fine){
+  .work-card-shell:hover{
+    flex-basis:386px;
+    width:386px;
+  }
+  .work-card-shell:hover .work-card,
+  .work-card:focus-visible{
+    width:386px;
+    transform:translateY(-10px);
+    border-color:var(--orange);
+    box-shadow:0 26px 60px rgba(17,17,17,.28);
+  }
+  .work-card-shell:hover .work-card img,
+  .work-card:focus-visible img{
+    transform:scale(1.05);
+  }
+  .work-card-shell:hover .work-card-copy h3,
+  .work-card:focus-visible .work-card-copy h3{
+    max-width:290px;
+  }
+  .work-card-shell:hover .work-card-copy p,
+  .work-card:focus-visible .work-card-copy p{
+    opacity:1;
+    max-height:40px;
+    margin-top:4px;
+    transform:none;
+  }
+  .work-card-shell:hover .work-card-arrow,
+  .work-card:focus-visible .work-card-arrow{
+    background:var(--orange);
+    border-color:var(--orange);
+    transform:rotate(45deg);
+  }
+}
+
+/* 2º BLOCO: GRANDE BANNER DE ILUSTRAÇÕES (COM ESPAÇAMENTO COMPACTO) */
+.illus-banner-section{
+  margin-top:22px;
+  margin-bottom:6px;
+}
+.illus-feature-banner{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.05fr 1.15fr;
+  min-height:290px;
+  border-radius:34px;
+  overflow:hidden;
+  background:var(--white);
+  border:2px solid var(--ink);
+  color:var(--ink);
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:0 20px 52px rgba(24,18,12,.1);
+  transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s,border-color .35s;
+}
+.illus-feature-banner:hover{
+  transform:translateY(-6px);
+  border-color:var(--orange);
+  box-shadow:0 28px 68px rgba(255,92,26,.2);
+}
+.illus-banner-left{
+  padding:36px 44px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  z-index:2;
+  background:linear-gradient(90deg,var(--white) 82%,rgba(255,255,255,0));
+}
+.illus-banner-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  align-self:flex-start;
+  padding:5px 13px;
+  border-radius:999px;
+  background:rgba(255,92,26,.11);
+  border:1px solid rgba(255,92,26,.28);
+  color:var(--orange);
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.illus-banner-title{
+  font-family:Quinn,sans-serif;
+  font-weight:800;
+  font-size:clamp(3.6rem,7.5vw,6.8rem);
+  line-height:.86;
+  letter-spacing:-1px;
+  text-transform:uppercase;
+  color:var(--ink);
+  margin-bottom:12px;
+}
+.illus-banner-desc{
+  color:var(--muted);
+  font-size:.93rem;
+  max-width:430px;
+  margin-bottom:20px;
+}
+.illus-banner-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  align-self:flex-start;
+  padding:11px 22px;
+  border-radius:999px;
+  background:var(--ink);
+  color:#fff;
+  font-size:.82rem;
+  font-weight:700;
+  transition:background .3s,transform .3s;
+}
+.illus-feature-banner:hover .illus-banner-cta{
+  background:var(--orange);
+  transform:translateX(4px);
+}
+.illus-banner-right{
+  position:relative;
+  overflow:hidden;
+  background:
+    repeating-linear-gradient(
+      -36deg,
+      rgba(17,17,17,.08) 0px,
+      rgba(17,17,17,.08) 2px,
+      transparent 2px,
+      transparent 26px
+    ),
+    radial-gradient(circle at 72% 42%,rgba(255,92,26,.22),transparent 58%),
+    linear-gradient(135deg,#f3efe7 0%,#e5dfd3 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+.illus-banner-right::before{
+  content:'';
+  position:absolute;
+  width:290px;
+  height:290px;
+  border-radius:50%;
+  border:38px solid rgba(255,92,26,.18);
+  right:-60px;
+  bottom:-80px;
+  transition:transform .6s cubic-bezier(.16,1,.3,1);
+}
+.illus-feature-banner:hover .illus-banner-right::before{
+  transform:scale(1.12) rotate(-8deg);
+}
+.illus-placeholder-card{
+  position:relative;
+  z-index:2;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(10px);
+  border:1.5px dashed rgba(17,17,17,.28);
+  border-radius:24px;
+  padding:22px 26px;
+  max-width:360px;
+  text-align:left;
+  box-shadow:0 16px 38px rgba(17,17,17,.08);
+  transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .35s;
+}
+.illus-feature-banner:hover .illus-placeholder-card{
+  transform:scale(1.03) translateY(-3px);
+  border-color:var(--orange);
+}
+.illus-ph-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:6px;
+}
+.illus-placeholder-card strong{
+  display:block;
+  font-family:Quinn,sans-serif;
+  font-size:1.45rem;
+  letter-spacing:-.5px;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.illus-placeholder-card span{
+  display:block;
+  font-size:.76rem;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+/* GALERIA DE ILUSTRAÇÕES EM MASONRY LAYOUT */
+.illus-page-hero{
+  padding:34px 0 26px;
+  border-bottom:1px solid var(--line);
+}
+.illus-hero-top{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:20px;
+}
+.illus-back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  justify-self:start;
+  background:transparent;
+  border:0;
+  color:var(--ink);
+  font-weight:700;
+  font-size:.86rem;
+  cursor:pointer;
+  margin-bottom:0;
+  transition:color .25s,transform .25s;
+}
+.illus-back-btn span{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1.5px solid var(--line);
+  background:var(--white);
+  display:grid;
+  place-items:center;
+  transition:background .25s,border-color .25s,color .25s;
+}
+.illus-back-btn:hover{
+  color:var(--orange);
+  transform:translateX(-3px);
+}
+.illus-back-btn:hover span{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#fff;
+}
+.illus-giant-title{
+  font-family:Quinn,sans-serif;
+  font-weight:800;
+  font-size:clamp(2.7rem,5.4vw,4.8rem);
+  line-height:.88;
+  letter-spacing:-1px;
+  text-transform:uppercase;
+  color:var(--ink);
+  text-align:center;
+  justify-self:center;
+}
+.illus-filters{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-top:22px;
+}
+.illus-filter-btn{
+  padding:9px 18px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--white);
+  color:var(--muted);
+  font-size:.78rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:.25s;
+}
+.illus-filter-btn:hover,
+.illus-filter-btn.active{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#fff;
+  box-shadow:0 8px 20px rgba(255,92,26,.24);
+}
+.masonry-section{
+  padding:36px 0 110px;
+}
+.masonry-grid{
+  column-count:4;
+  column-gap:20px;
+}
+.masonry-item{
+  break-inside:avoid;
+  margin-bottom:20px;
+  position:relative;
+  border-radius:24px;
+  overflow:hidden;
+  background:var(--white);
+  border:1px solid var(--line);
+  cursor:zoom-in;
+  box-shadow:0 12px 32px rgba(24,18,12,.08);
+  transition:transform .42s cubic-bezier(.16,1,.3,1),box-shadow .42s,border-color .3s;
+}
+.masonry-item:hover{
+  transform:translateY(-6px);
+  border-color:var(--orange);
+  box-shadow:0 24px 52px rgba(24,18,12,.16);
+}
+.masonry-visual{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  background:var(--white);
+}
+.masonry-visual img,
+.masonry-visual svg{
+  width:100%;
+  height:auto;
+  display:block;
+  transition:transform .65s cubic-bezier(.16,1,.3,1);
+}
+.masonry-item:hover .masonry-visual img,
+.masonry-item:hover .masonry-visual svg{
+  transform:scale(1.045);
+}
+.masonry-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.84) 100%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  padding:20px 18px 16px;
+  color:#fff;
+  opacity:0;
+  transition:opacity .32s ease;
+}
+.masonry-overlay.no-text{
+  background:linear-gradient(180deg,rgba(0,0,0,0) 68%,rgba(0,0,0,.28) 100%);
+  justify-content:flex-end;
+}
+.masonry-item:hover .masonry-overlay,
+.masonry-item:focus-visible .masonry-overlay{
+  opacity:1;
+}
+.masonry-meta h3{
+  font-size:1.18rem;
+  letter-spacing:-.5px;
+  line-height:1.05;
+}
+.masonry-meta p{
+  font-size:.71rem;
+  color:#d3d0ca;
+  margin-top:2px;
+}
+.masonry-zoom-ic{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.32);
+  display:grid;
+  place-items:center;
+  flex:none;
+  transition:background .25s,transform .25s;
+}
+.masonry-item:hover .masonry-zoom-ic{
+  background:var(--orange);
+  border-color:var(--orange);
+  transform:scale(1.08);
+}
+
+/* Lightbox Modal com Fundo Desfocado */
+.illus-lightbox{
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+  background:rgba(15,13,11,.68);
+  backdrop-filter:blur(24px) saturate(135%);
+  -webkit-backdrop-filter:blur(24px) saturate(135%);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .38s cubic-bezier(.16,1,.3,1),visibility .38s;
+}
+.illus-lightbox.open{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+.illus-lightbox-stage{
+  position:relative;
+  max-width:min(960px,90vw);
+  max-height:86vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transform:scale(.82) translateY(36px);
+  opacity:0;
+  transition:transform .52s cubic-bezier(.16,1,.3,1),opacity .38s ease;
+}
+.illus-lightbox.open .illus-lightbox-stage{
+  transform:scale(1) translateY(0);
+  opacity:1;
+}
+.illus-lightbox-frame{
+  position:relative;
+  border-radius:28px;
+  overflow:hidden;
+  background:#141414;
+  border:1.5px solid rgba(255,255,255,.16);
+  box-shadow:0 40px 110px rgba(0,0,0,.62);
+  max-height:74vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.illus-lightbox-frame img,
+.illus-lightbox-frame svg{
+  max-width:min(920px,88vw);
+  max-height:74vh;
+  width:auto;
+  height:auto;
+  display:block;
+  object-fit:contain;
+}
+.illus-lightbox-bar{
+  margin-top:16px;
+  padding:12px 22px;
+  border-radius:999px;
+  background:rgba(24,22,20,.88);
+  border:1px solid rgba(255,255,255,.14);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.illus-lightbox-bar strong{
+  font-family:Quinn,sans-serif;
+  font-size:1.25rem;
+  letter-spacing:-.5px;
+}
+.illus-lightbox-bar span{
+  font-size:.76rem;
+  color:#bbb6ae;
+}
+.illus-lightbox-bar em{
+  font-style:normal;
+  font-size:.7rem;
+  font-weight:700;
+  color:var(--orange);
+  padding:3px 10px;
+  border-radius:999px;
+  background:rgba(255,92,26,.16);
+}
+.illus-lb-close{
+  position:fixed;
+  top:26px;
+  right:28px;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(20,18,16,.78);
+  color:#fff;
+  font-size:1.5rem;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:.25s;
+}
+.illus-lb-close:hover{
+  background:var(--orange);
+  border-color:var(--orange);
+  transform:rotate(90deg) scale(1.06);
+}
+.illus-lb-nav{
+  position:fixed;
+  top:50%;
+  transform:translateY(-50%);
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(20,18,16,.78);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:.25s;
+}
+.illus-lb-nav:hover{
+  background:var(--orange);
+  border-color:var(--orange);
+  transform:translateY(-50%) scale(1.08);
+}
+.illus-lb-nav.prev{left:26px}
+.illus-lb-nav.next{right:26px}
+
+/* =====================================================================
+   5. ABA SOBRE (SEM HEADER INTRODUTÓRIO "CRIATIVIDADE SEM COMPARTIMENTOS"
+   E COM RITMO VERTICAL COMPACTADO AO REDOR DA LINHA DIVISÓRIA)
+   ===================================================================== */
+.about-content{padding:36px 0 90px}
+.about-row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:34px 0;border-top:1px solid var(--line)}
+.about-row:first-child{border-top:0;padding-top:8px;padding-bottom:34px}
+.about-copy h2{font-size:clamp(3.2rem,7vw,7.2rem);margin-bottom:20px}.about-copy h3{font-size:clamp(2.1rem,4vw,3.7rem);margin-bottom:18px;text-transform:uppercase}.about-copy p{color:#3f3d3a;font-size:1rem;line-height:1.8}
+.about-main-photo{aspect-ratio:4/5;border-radius:34px;overflow:hidden;background:var(--orange)}.about-main-photo img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+.life-collage{display:grid;grid-template-columns:1fr 1fr;gap:14px}.life-photo{min-height:210px;border-radius:25px;background:var(--soft);border:1px dashed rgba(17,17,17,.25);display:flex;align-items:flex-end;padding:20px;position:relative;overflow:hidden;color:var(--muted);font-weight:700}.life-photo:first-child{grid-row:span 2;min-height:434px}.life-photo::after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:var(--orange);opacity:.12;right:-35px;top:-25px}
+.career-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:start;padding:38px 0 10px;border-top:1px solid var(--line)}
+.timeline-title,.award-title{font-size:clamp(2rem,3.7vw,3.5rem);margin-bottom:28px;text-transform:uppercase}
+.timeline{position:relative;padding-left:33px}.timeline::before{content:'';position:absolute;left:7px;top:7px;bottom:7px;width:2px;background:var(--orange)}
+.timeline-item{position:relative;padding:0 0 24px 17px}.timeline-item:last-child{padding-bottom:0}.timeline-item::before{content:'';position:absolute;left:-31px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--orange)}
+.timeline-item time{display:block;color:var(--orange);font-size:.72rem;font-weight:700;margin-bottom:3px}.timeline-item h3{font-size:1.2rem}.timeline-item p{font-size:.82rem;color:var(--muted)}
+.award-box{background:var(--orange);color:#fff;border-radius:32px;padding:34px}.award-icon{width:50px;height:50px;margin-bottom:22px}.award-box ul{list-style:none}.award-box li{padding:16px 0;border-top:1px solid rgba(255,255,255,.28);font-size:.9rem}.award-box li strong{display:block;font-size:.72rem;margin-bottom:5px}
+
+/* FAQ */
+.faq-content{padding:8px 0 110px}.faq-list{max-width:900px;margin:0 auto}.faq-item{margin-bottom:12px}.faq-question{width:100%;border:1px solid var(--line);border-radius:999px;background:var(--white);padding:19px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;cursor:pointer;color:var(--ink);font-weight:700;transition:.3s}.faq-question:hover,.faq-question[aria-expanded=true]{background:var(--orange);border-color:var(--orange);color:#fff}.faq-icon{width:22px;height:22px;position:relative;flex:none}.faq-icon::before,.faq-icon::after{content:'';position:absolute;left:3px;right:3px;top:10px;height:2px;background:currentColor}.faq-icon::after{transform:rotate(90deg);transition:transform .3s}.faq-question[aria-expanded=true] .faq-icon::after{transform:rotate(0)}
+.faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}.faq-answer.open{grid-template-rows:1fr}.faq-answer-inner{overflow:hidden}.faq-answer p{padding:18px 28px 26px;color:var(--muted)}
+
+/* Contact */
+.contact-content{padding:8px 0 110px}.availability{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:700}.availability-dot{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 7px rgba(255,92,26,.12);animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,92,26,0)}}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;margin-top:38px}.contact-links{display:flex;flex-direction:column;gap:12px}.contact-link{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid var(--line);border-radius:18px;background:var(--white);text-decoration:none;color:var(--ink);transition:.3s}.contact-link:hover{border-color:var(--orange);transform:translateX(5px)}.contact-link svg{width:23px;height:23px;color:var(--orange);flex:none}.contact-link small{display:block;color:var(--muted);font-size:.7rem}.contact-link strong{font-size:.84rem;overflow-wrap:anywhere}
+.contact-form{background:var(--white);border-radius:30px;padding:35px;border:1px solid var(--line)}.field{margin-bottom:18px}.field label{display:block;font-size:.75rem;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--paper);color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}.field textarea{min-height:130px;resize:vertical}
+
+/* Project detail */
+.project-detail-page{padding-top:76px}.project-detail-hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff}.project-detail-copy{padding:74px max(5vw,40px);display:flex;flex-direction:column;justify-content:center}.project-back{align-self:flex-start;margin-bottom:54px;background:transparent;border:0;color:#fff;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:700}.project-back span{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.35);border-radius:50%}.project-kicker{color:var(--orange);font-size:.75rem;font-weight:700;margin-bottom:16px}.project-detail-copy h1{font-size:clamp(3.7rem,7.4vw,8rem);max-width:760px}.project-detail-copy>p{color:#aaa;max-width:530px;margin-top:22px}.project-detail-cover{min-height:570px;background:var(--orange);overflow:hidden}.project-detail-cover img{width:100%;height:100%;object-fit:cover;display:block}.project-detail-cover.logo-detail img{object-fit:contain;padding:25%;background:var(--orange)}
+.project-story{padding:80px 0}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}.story-block{padding-top:22px;border-top:1px solid var(--line)}.story-block h2{font-size:clamp(2rem,3.8vw,3.7rem);margin-bottom:24px}.story-block p{color:var(--muted);line-height:1.85}.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.tool-chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:var(--white);font-size:.76rem;font-weight:600}.tool-chip img{width:21px;height:21px;object-fit:contain}
+.delivery{padding:80px 0 110px;background:var(--white)}.delivery-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.delivery-head h2{font-size:clamp(2.7rem,5vw,5rem)}.delivery-head p{max-width:390px;color:var(--muted)}.delivery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.delivery-item{border-radius:25px;overflow:hidden;background:var(--soft);min-height:360px}.delivery-item.wide{grid-column:1/-1;min-height:560px}.delivery-item img{width:100%;height:100%;display:block;object-fit:cover}.delivery-item iframe{width:100%;height:100%;min-height:520px;border:0;display:block}.delivery-empty{grid-column:1/-1;min-height:480px;border-radius:28px;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;padding:40px}.delivery-empty div{max-width:500px}.delivery-empty h3{font-size:clamp(2.4rem,5vw,5rem);margin-bottom:16px}.delivery-empty p{color:#aaa}
+.project-cta{padding:95px 0;background:var(--orange);color:#fff;text-align:center}.project-cta h2{font-size:clamp(2.7rem,6vw,6rem);max-width:850px;margin:0 auto 32px}.project-cta .btn{background:#fff;color:var(--ink)}
+
+/* Footer */
+.site-footer{padding:34px 0;border-top:1px solid var(--line);background:var(--paper)}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px;color:var(--muted);font-size:.72rem}.footer-logo{font:800 1rem Quinn,sans-serif;color:var(--ink)}.footer-logo span{color:var(--orange)}
+
+:focus-visible{outline:3px solid rgba(255,92,26,.45);outline-offset:4px}
+@media(max-width:1050px){
+  :root{--container-w:min(100% - 48px,1220px)}
+  .hero-grid{grid-template-columns:1fr .9fr}
+  .hero-name{font-size:8.6vw}
+  .home-grid{grid-template-columns:repeat(2,1fr)}
+  .about-row,.career-grid{gap:40px}
+  .work-card-shell{flex-basis:196px;width:196px}
+  .work-card{width:196px}
+  .masonry-grid{column-count:3}
+  .illus-feature-banner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  :root{--container-w:calc(100% - 36px)}
+  .page{padding-top:66px}
+  .site-header{height:66px}
+  .logo-sub{display:none}
+  .menu-toggle{display:block}
+  .nav-list{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;gap:24px;background:var(--paper);transform:translateX(100%);transition:transform .45s cubic-bezier(.16,1,.3,1);z-index:1001}
+  .nav-list.open{transform:none}
+  .nav-link{font-size:1.15rem}
+  .menu-close{display:block;position:absolute;right:20px;top:20px;width:42px;height:42px;font-size:1.7rem}
+  .home-page{padding-top:0}
+  .hero{height:auto;min-height:760px}
+  .hero-grid{grid-template-columns:1fr;padding:92px 0 0;text-align:center}
+  .hero-copy{align-self:start;padding:35px 0 0;z-index:1}
+  .hero-name{font-size:12.2vw;white-space:normal}
+  .hero-role{font-size:8.2vw;margin-top:13px}
+  .hero-actions{justify-content:center;margin-top:25px}
+  .hero-portrait-wrap{height:430px;margin-top:-36px;z-index:4;transform:none}
+  .hero-portrait{height:108%;width:118%;transform:scale(1.18)}
+  .hero-circle{width:230px;height:230px;left:50%;top:72%}
+  .home-projects{margin-top:-92px;padding:0 0 82px;background:linear-gradient(to bottom,transparent 0 97px,var(--white) 97px)}
+  .home-grid{gap:30px 12px}
+  .project-cover{aspect-ratio:4/5;border-radius:18px 18px 0 0}
+  .card-copy{display:block}
+  .card-copy h3{font-size:1rem}
+  .card-copy span{display:block;text-align:left;margin-top:3px}
+  .selected-marquee{padding:72px 0 66px}
+  .selected-marquee-head{align-items:flex-start;flex-direction:column;margin-bottom:34px}
+  .selected-marquee-head p{text-align:left}
+  .marquee-group{gap:12px;padding-right:12px}
+  .marquee-card{width:76vw;border-radius:18px}
+  .marquee-row-right{margin-top:12px}
+  .clients-pill{border-radius:28px;padding:28px 22px}
+  .clients-pill img{max-width:75px;height:28px}
+  .page-hero{padding:44px 0 32px}
+  .rail-backdrop-wrap{margin-bottom:-12px}
+  .rail-backdrop-title{font-size:clamp(2.8rem,13vw,4.8rem)}
+  .rail-side-btn.next{right:-6px;width:42px;height:42px}
+  .rail-side-btn.prev{left:-6px;width:42px;height:42px}
+  .work-rail{margin-right:-18px;padding-right:48px}
+  .work-card-shell{flex-basis:64vw;width:64vw;height:330px}
+  .work-card{width:100%;height:330px}
+  .work-card-copy p{opacity:1;max-height:40px;transform:none}
+  .illus-feature-banner{grid-template-columns:1fr}
+  .illus-banner-left{padding:30px 24px}
+  .illus-banner-right{min-height:220px}
+  .illus-hero-top{grid-template-columns:1fr;justify-items:center;gap:14px}
+  .illus-back-btn{justify-self:center}
+  .illus-hero-spacer{display:none}
+  .masonry-grid{column-count:2;column-gap:12px}
+  .masonry-item{margin-bottom:12px;border-radius:18px}
+  .masonry-overlay{opacity:1;padding:14px 12px 12px}
+  .illus-lb-nav.prev{left:10px;width:40px;height:40px}
+  .illus-lb-nav.next{right:10px;width:40px;height:40px}
+  .about-content{padding:24px 0 70px}
+  .about-row,.career-grid{grid-template-columns:1fr;gap:28px;padding:28px 0}
+  .about-row:nth-child(2) .life-collage{order:2}
+  .life-photo:first-child{min-height:310px}
+  .contact-grid,.story-grid{grid-template-columns:1fr}
+  .contact-form{padding:24px}
+  .project-detail-hero{grid-template-columns:1fr}
+  .project-detail-copy{padding:55px 20px}
+  .project-back{margin-bottom:42px}
+  .project-detail-cover{min-height:430px}
+  .project-story{padding:60px 0}
+  .delivery{padding:60px 0 80px}
+  .delivery-head{align-items:flex-start;flex-direction:column}
+  .delivery-grid{grid-template-columns:1fr}
+  .delivery-item,.delivery-item.wide{grid-column:auto;min-height:300px}
+  .delivery-item iframe{min-height:300px}
+  .footer-inner{align-items:flex-start;flex-direction:column}
+  .project-cta{padding:75px 20px}
+}
+@media(max-width:480px){
+  .home-grid{grid-template-columns:1fr 1fr}
+  .hero-actions .btn{min-height:44px;padding:10px 17px;font-size:.8rem}
+  .life-collage{grid-template-columns:1fr}
+  .life-photo:first-child{grid-row:auto}
+  .contact-link strong{font-size:.74rem}
+  .masonry-grid{column-count:1}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.project-card.reveal-card,.title-word{opacity:1!important;transform:none!important;filter:none!important}
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="logo" href="#" onclick="navigate('main');return false;" aria-label="I.VENDRUSCOLO — Home">
+      <div>IV<span>.</span></div>
+      <span class="logo-sub">O PORTFÓLIO</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <ul class="nav-list" id="navList">
+        <li><button class="menu-close" type="button" onclick="closeMenu()" aria-label="Fechar menu">×</button></li>
+        <li><a class="nav-link active" data-nav="main" href="#home" onclick="navigate('main');return false;">Home</a></li>
+        <li><a class="nav-link" data-nav="works" href="#trabalhos" onclick="navigate('works');return false;"><span class="nav-plus" aria-hidden="true">+</span> Trabalhos</a></li>
+        <li><a class="nav-link" data-nav="about" href="#sobre" onclick="navigate('about');return false;">Sobre</a></li>
+        <li><a class="nav-link" data-nav="faq" href="#duvidas" onclick="navigate('faq');return false;">Dúvidas</a></li>
+        <li><a class="nav-link" data-nav="contact" href="#contato" onclick="navigate('contact');return false;">Contato</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Abrir menu" aria-controls="navList"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- PÁGINA 1: HOME (HERO ALINHADA À MESMA LINHA GUIA DO CONTAINER) -->
+  <div id="page-main" class="page home-page active">
+    <section class="hero" id="home">
+      <div class="hero-circle" id="heroCircle"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-name" data-animate-title>I.vendruscolo</h1>
+          <div class="hero-role" data-animate-title>iLUSTRADOR &amp; fILMAKER</div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#trabalhos" onclick="navigate('works');return false;">Ver + Trabalhos</a>
+            <a class="btn btn-outline" href="#contato" onclick="navigate('contact');return false;">Falar comigo</a>
+          </div>
+        </div>
+        <div class="hero-portrait-wrap"><img class="hero-portrait" src="img/foto-perfil.png" alt="Icaro Vendruscolo" fetchpriority="high" style="width:435px;height:438px;margin-top:95px;margin-right:-60px;margin-bottom:102px;margin-left:0"></div>
+      </div>
+    </section>
+
+    <section class="home-projects" id="trabalhos-home" style="padding:49px 0 115px">
+      <div class="container">
+        <div class="home-grid" id="homeProjectGrid"></div>
+      </div>
+    </section>
+
+    <section class="selected-marquee" id="selected-work-marquee" aria-labelledby="selectedMarqueeTitle" style="padding:65px 0 96px">
+      <div class="container selected-marquee-head">
+        <h2 id="selectedMarqueeTitle" data-animate-title>+Trabalhos Selecionados</h2>
+        <p>Uma degustação de identidades, campanhas e narrativas que se movem.</p>
+      </div>
+      <div id="homeMarquee"></div>
+    </section>
+
+    <section class="clients-strip">
+      <div class="container reveal">
+        <p class="clients-label">Marcas e equipes que já fizeram parte da jornada</p>
+        <div class="clients-pill">
+          <img src="img/Logo Palha das maias.png" alt="Palha das Maias" loading="lazy">
+          <img src="img/shell logo.png" alt="Shell" loading="lazy">
+          <img src="img/totvs logo.png" alt="TOTVS" loading="lazy">
+          <img src="img/logo_au.png" alt="Academia do Universitário" loading="lazy">
+          <img src="img/logo_vertice.png" alt="Vértice" loading="lazy">
+          <img src="img/logo_s2t.png" alt="Stories2Tell" loading="lazy">
+          <img src="img/logo_marketmed.png" alt="MarketMed" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PÁGINA 2: + TRABALHOS (SEM EYEBROW, SEM BADGES DE CONTAGEM, SEM OVERLAP TRANSPARENTE, ESPAÇAMENTO COMPACTO) -->
+  <div id="page-works" class="page">
+    <section class="works-top-bar" id="trabalhos">
+      <div class="container works-top-inner">
+        <div>
+          <h1 class="works-sketch-brand" data-animate-title>O PORTFÓLIO<span>.</span></h1>
+        </div>
+        <p class="works-sketch-sub">Passe o cursor nos cards para expandir, deslize pelos carrosséis laterais ou explore o banner de ilustrações.</p>
+      </div>
+    </section>
+    <section class="works-content">
+      <div class="container" id="workRails"></div>
+    </section>
+  </div>
+
+  <!-- PÁGINA GALERIA DE ILUSTRAÇÕES (TÍTULO CENTRALIZADO AO LADO DO BOTÃO VOLTAR E SEM TEXTO LATERAL) -->
+  <div id="page-illustrations" class="page">
+    <section class="illus-page-hero" id="ilustracoes">
+      <div class="container">
+        <div class="illus-hero-top">
+          <button class="illus-back-btn" type="button" onclick="backFromIllustrations()">
+            <span aria-hidden="true">←</span> Voltar para + Trabalhos
+          </button>
+          <h1 class="illus-giant-title" data-animate-title>ILUSTRAÇÕES</h1>
+          <div class="illus-hero-spacer" aria-hidden="true"></div>
+        </div>
+        <div class="illus-filters" id="illusFilters" role="tablist" aria-label="Filtrar ilustrações por categoria"></div>
+      </div>
+    </section>
+    <section class="masonry-section">
+      <div class="container">
+        <div class="masonry-grid" id="masonryGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PÁGINA 3: SOBRE (SEM HEADER INTRODUTÓRIO "CRIATIVIDADE SEM COMPARTIMENTOS" E COM RITMO VERTICAL COMPACTO) -->
+  <div id="page-about" class="page">
+    <section class="about-content" id="sobre">
+      <div class="container">
+        <div class="about-row">
+          <div class="about-copy reveal"><h2 data-animate-title>PRAZER,</h2><p>Sou Icaro Vendruscolo. Tenho 21 anos, sou do Rio de Janeiro e respiro o mercado criativo. Minha cabeça funciona como uma grande ilha de edição: não me prendo a conceitos fixos ou ideias preconcebidas. Gosto de manter a mente aberta para discussões e diferentes perspectivas. Sou um observador analítico; absorvo, processo os dois lados da moeda e, só então, traço a minha própria visão. Minha bagagem visual foi moldada por uma imersão profunda em quadrinhos, cinema, séries e animações — um repertório que aplico diariamente para dar vida a projetos que fogem do óbvio.</p></div>
+          <div class="about-main-photo reveal"><img src="img/foto-perfil.png" alt="Retrato de Icaro Vendruscolo" loading="lazy"></div>
+        </div>
+        <div class="about-row">
+          <div class="life-collage reveal" aria-label="Espaços reservados para fotografias pessoais"><div class="life-photo">Infância</div><div class="life-photo">Juventude</div><div class="life-photo">Família</div></div>
+          <div class="about-copy reveal"><h3 data-animate-title>O PROFISSIONAL E A TÉCNICA</h3><p>Sou estudante de Publicidade e Propaganda na UNIFACHA e, ao longo dos anos, refinei minha técnica passando por especializações em animação (Copa Studio) e pós-produção cinematográfica (Escola de Cinema Darcy Ribeiro). O que me diferencia não é apenas o domínio das ferramentas de design e ilustração, mas a forma como integro isso ao audiovisual. Eu penso em quadros, em cortes dinâmicos, em motion design fluido e em uma cinematografia que eleva o padrão de qualquer entrega. Meu trabalho é a ponte entre a criatividade pura e a execução técnica de alto nível.</p></div>
+        </div>
+        <div class="career-grid">
+          <div class="reveal"><h2 class="timeline-title" data-animate-title>POR ONDE EU JÁ RODEI</h2><div class="timeline">
+            <div class="timeline-item"><time>2025 — Agora</time><h3>MarketMed</h3><p>Designer Pleno</p></div>
+            <div class="timeline-item"><time>2024</time><h3>Academia do Universitário</h3><p>Estagiário Social Media</p></div>
+            <div class="timeline-item"><time>2023</time><h3>Taco Jeans</h3><p>Assistente de Fotografia</p></div>
+            <div class="timeline-item"><time>2022 — 2023</time><h3>Stories2Tell</h3><p>Assistente de Edição &amp; Logger</p></div>
+            <div class="timeline-item"><time>2022</time><h3>ASCOM (Faetec)</h3><p>Estagiário de Produção Audiovisual</p></div>
+          </div></div>
+          <aside class="award-box reveal"><svg class="award-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1a4 4 0 0 0 4 4M17 6h3v1a4 4 0 0 1-4 4"/></svg><h2 class="award-title" data-animate-title>RECONHECIMENTOS E CONQUISTAS</h2><ul><li><strong>Agora</strong>Entre os 15 finalistas do Prêmio LED (Maratona de IA) — Globo</li><li><strong>2026</strong>Entre os 10 finalistas do Prêmio PPA x LED — Globo</li><li><strong>2026</strong>Premiação do curta-metragem “Maria” (ABC Filmes) — Diretor de Fotografia</li></ul></aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PÁGINA 4: DÚVIDAS (SEM EYEBROW E COM NOVO TÍTULO "PERGUNTAS QUE RECEBO.") -->
+  <div id="page-faq" class="page">
+    <section class="page-hero" id="duvidas"><div class="container"><h1 class="section-title" data-animate-title>PERGUNTAS QUE RECEBO.</h1><p class="section-intro">Respostas diretas sobre processo, entregas e formas de trabalhar juntos.</p></div></section>
+    <section class="faq-content"><div class="container"><div class="faq-list" id="faqList"></div></div></section>
+  </div>
+
+  <!-- PÁGINA 5: CONTATO (SEM EYEBROW) -->
+  <div id="page-contact" class="page">
+    <section class="page-hero" id="contato"><div class="container"><h1 class="section-title" data-animate-title>TEM UMA IDEIA? VAMOS COLOCAR EM MOVIMENTO.</h1><p class="section-intro">Conte um pouco sobre o que você precisa. A mensagem será preparada e enviada direto para o WhatsApp.</p><div class="availability"><span class="availability-dot"></span>Disponível para novos projetos</div></div></section>
+    <section class="contact-content"><div class="container contact-grid">
+      <div class="contact-links reveal">
+        <a class="contact-link" href="https://wa.me/5521966011905" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9 9.5c.7 2 1.5 2.8 3.5 3.5"/></svg><span><small>WhatsApp</small><strong>+55 (21) 96601-1905</strong></span></a>
+        <a class="contact-link" href="mailto:icarovendruscolo.studio@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span><small>E-mail</small><strong>icarovendruscolo.studio@gmail.com</strong></span></a>
+        <a class="contact-link" href="https://instagram.com/vicare.png" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span><small>Instagram</small><strong>@vicare.png</strong></span></a>
+      </div>
+      <form class="contact-form reveal" onsubmit="sendWhatsApp(event)">
+        <div class="field"><label for="contactName">Seu nome</label><input id="contactName" type="text" autocomplete="name" placeholder="Como posso te chamar?"></div>
+        <div class="field"><label for="contactService">Serviço de interesse</label><select id="contactService"><option value="" selected>Selecione um serviço</option><option>Identidade Visual</option><option>Design para Redes Sociais</option><option>Edição de Vídeo & Motion</option><option>Filmmaking</option><option>Ilustração</option><option>Outro</option></select></div>
+        <div class="field"><label for="contactMessage">Sobre o projeto</label><textarea id="contactMessage" placeholder="Objetivo, contexto e o que você imagina para esse trabalho..."></textarea></div>
+        <button class="btn btn-primary" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">→</span></button>
+      </form>
+    </div></section>
+  </div>
+
+  <!-- PÁGINA DE DETALHE DO PROJETO -->
+  <div id="page-project" class="page project-detail-page">
+    <section class="project-detail-hero">
+      <div class="project-detail-copy"><button class="project-back" type="button" onclick="backFromProject()"><span aria-hidden="true">←</span> Voltar</button><div class="project-kicker" id="projectKicker"></div><h1 id="projectTitle" data-animate-title></h1><p id="projectSummary"></p></div>
+      <div class="project-detail-cover" id="projectHeroCover"></div>
+    </section>
+    <section class="project-story"><div class="container story-grid"><div class="story-block reveal"><h2 data-animate-title>Visão geral</h2><p id="projectOverview"></p></div><div class="story-block reveal"><h2 data-animate-title>Identidade &amp; estratégia</h2><p id="projectStrategy"></p><div class="tools" id="projectTools"></div></div></div></section>
+    <section class="delivery"><div class="container"><div class="delivery-head"><h2 data-animate-title>Entrega final</h2><p id="projectDeliveryText"></p></div><div class="delivery-grid" id="projectMedia"></div></div></section>
+    <section class="project-cta"><h2 data-animate-title>Quer criar algo que também fuja do óbvio?</h2><button class="btn" type="button" onclick="navigate('contact')">Vamos conversar</button></section>
+  </div>
+</main>
+
+<!-- LIGHTBOX MODAL (MASONRY ILUSTRAÇÕES COM FUNDO DESFOCADO) -->
+<div class="illus-lightbox" id="illusLightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da ilustração" onclick="handleLightboxBackdrop(event)">
+  <button class="illus-lb-close" type="button" onclick="closeIllustrationLightbox()" aria-label="Fechar visualização">×</button>
+  <button class="illus-lb-nav prev" type="button" onclick="stepIllustrationLightbox(-1, event)" aria-label="Ilustração anterior">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
+  <div class="illus-lightbox-stage">
+    <div class="illus-lightbox-frame" id="illusLightboxFrame"></div>
+    <div class="illus-lightbox-bar">
+      <strong id="illusLightboxTitle"></strong>
+      <span id="illusLightboxMeta"></span>
+      <em id="illusLightboxCounter"></em>
+    </div>
+  </div>
+  <button class="illus-lb-nav next" type="button" onclick="stepIllustrationLightbox(1, event)" aria-label="Próxima ilustração">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+</div>
+
+<footer class="site-footer"><div class="container footer-inner"><div class="footer-logo">IV<span>.</span> Icaro Vendruscolo</div><div>Design, vídeo e direção criativa — Rio de Janeiro</div><div>© 2026</div></div></footer>
+
+<script>
+const tools = {
+  illustrator:{name:'Illustrator',icon:'img/illustrator_logo.png'},
+  photoshop:{name:'Photoshop',icon:'img/photoshop_logo.png'},
+  figma:{name:'Figma',icon:'img/figma_logo.svg'},
+  after:{name:'After Effects',icon:'img/ae_logo.png'},
+  premiere:{name:'Premiere',icon:'img/premiere_logo.png'},
+  capcut:{name:'CapCut',icon:'img/Capcut-icon.png'},
+  clipstudio:{name:'Clip Studio Paint',icon:'img/clipstudiopaint.png'}
+};
+
+const projects = {
+  /* ===== IDENTIDADE VISUAL (7 CARDS) ===== */
+  palha:{index:'01',title:'Palha das Maias',category:'Identidade Visual',cover:'img/portfolio/banners_cards/PALHA_DAS_MAIAS.jpg',position:'center',summary:'Uma identidade artesanal construída para transformar afeto em presença de marca.',overview:'Desenvolvimento completo da identidade visual para a doceria artesanal Palha das Maias, reunindo logotipo, paleta, tipografia, embalagens e aplicações de marca.',strategy:'A direção combina acolhimento, personalidade e consistência para criar uma marca reconhecível em diferentes pontos de contato — do produto ao conteúdo digital.',tools:['illustrator','photoshop','figma'],delivery:'A identidade ganha escala em embalagens, etiquetas e peças de apresentação.',media:['img/portfolio/banners_cards/PALHA_DAS_MAIAS.jpg','img/portfolio/palha-das-maias/MOCKUP_10.jpg','img/portfolio/palha-das-maias/etiqueta_mockup.jpg','img/portfolio/palha-das-maias/MOCKUP_12.jpg','img/portfolio/palha-das-maias/MOCKUP_6.jpg','img/portfolio/palha-das-maias/MOCKUP_11.jpg']},
+  memorias:{index:'04',title:'Memória nas Calçadas',category:'Identidade Visual',cover:'img/portfolio/banners_cards/MEMORIAS_NAS_CALCADAS.jpg',position:'center',summary:'Uma identidade editorial que transforma lembrança, território e narrativa em objeto.',overview:'Projeto de identidade e aplicação editorial construído em torno da memória urbana, com um conjunto visual que conecta livro, papelaria e materiais de apresentação.',strategy:'A direção valoriza textura, proximidade e ritmo editorial. Cada aplicação mantém a sensação de registro vivo, criando unidade entre conteúdo e suporte.',tools:['illustrator','photoshop'],delivery:'Livro, capa, papelaria e aplicações físicas formam uma entrega coesa e sensível.',media:['img/portfolio/banners_cards/MEMORIAS_NAS_CALCADAS.jpg','img/portfolio/memorias-nas-calçadas/livro_aberto+capa.jpg','img/portfolio/memorias-nas-calçadas/capa_livro.jpg','img/portfolio/memorias-nas-calçadas/livro_aberto.jpg','img/portfolio/memorias-nas-calçadas/papelaria.jpg','img/portfolio/memorias-nas-calçadas/uniforme_avental.jpg','img/portfolio/memorias-nas-calçadas/mockup1.jpg']},
+  stante:{index:'08',title:'Stante',category:'Identidade Visual',cover:'img/portfolio/banners_cards/STANTE.jpg',position:'center',summary:'Uma marca direta, flexível e pronta para ocupar diferentes superfícies.',overview:'Sistema de identidade visual apresentado por meio de logotipo, aplicações digitais, mockups e materiais gráficos.',strategy:'A direção explora contraste, repetição e uma assinatura de marca consistente para garantir reconhecimento em escalas e contextos diferentes.',tools:['illustrator','photoshop','figma'],delivery:'A identidade se completa em telas, peças físicas, adesivos e aplicações de marca.',media:['img/portfolio/banners_cards/STANTE.jpg','img/portfolio/Stante/mockup_4.jpg','img/portfolio/Stante/mockup_logo.png','img/portfolio/Stante/mockup_celular.jpg','img/portfolio/Stante/Mockup_3.jpg','img/portfolio/Stante/logo_stante.jpg','img/portfolio/Stante/LOGO_PRINCIPAL_stante.jpg']},
+  globo:{index:'09',title:'Biscoito Globo',category:'Rebranding & Embalagem',cover:'img/portfolio/globo_sacola.jpg',position:'center',summary:'Releitura contemporânea de um ícone carioca, preservando afeto, brasilidade e impacto de gôndola.',overview:'Projeto completo de rebranding para o clássico Biscoito Globo, atualizando tipografia, mascote, sistema de embalagens e merchandising sem perder sua memória afetiva.',strategy:'O sistema equilibra a tradição verde-amarela-vermelha das praias do Rio com um grid modular limpo, selos ilustrados e embalagens de alta legibilidade.',tools:['illustrator','photoshop'],delivery:'Embalagens de polvilho doce e salgado, sacola ecológica, selo ilustrado e campanha de lançamento.',media:['img/portfolio/globo_logo_verde.png','img/portfolio/globo_embalagem_polvilho.jpg','img/portfolio/globo_embalagens_floating.jpg','img/portfolio/globo_logo_amarelo.png','img/portfolio/globo_mascote_selo.png','img/portfolio/globo_sacola.jpg','img/portfolio/globo_merchandising.jpg']},
+  palha_pack:{index:'10',title:'Palha — Packaging',category:'Identidade & Embalagem',cover:'img/portfolio/palha-das-maias/MOCKUP_1.jpg',position:'center',summary:'Sistema de caixas, cintas e kits presenteáveis com padronagem proprietária.',overview:'Desdobramento da identidade visual da Palha das Maias focado na experiência de unboxing, padronagens geométricas e papelaria de produto.',strategy:'As embalagens combinam marrom cacau profundo e rosa pastel para destacar o produto artesanal no ponto de venda e no delivery.',tools:['illustrator','photoshop'],delivery:'Caixas de presente, kits de doces, fachada e embalagens individuais.',media:['img/portfolio/palha-das-maias/MOCKUP_1.jpg','img/portfolio/palha-das-maias/MOCKUP_5.jpg','img/portfolio/palha-das-maias/MOCKUP_3.jpg','img/portfolio/palha-das-maias/MOCKUP_7.jpg','img/portfolio/palha-das-maias/MOCKUP_9.jpg']},
+  stante_app:{index:'11',title:'Stante — UI & App',category:'Identidade Digital',cover:'img/portfolio/Stante/Mockup_3.jpg',position:'center',summary:'Identidade visual aplicada à experiência mobile e catálogo de streaming.',overview:'Construção do ecossistema visual do aplicativo Stante, desde o ícone na tela inicial até a interface de navegação e vitrines de títulos.',strategy:'O vermelho vibrante conduz o olhar do usuário e garante presença imediata tanto em telas escuras quanto em materiais promocionais.',tools:['figma','illustrator'],delivery:'Telas principais do aplicativo, ícone mobile e apresentações multi-device.',media:['img/portfolio/Stante/Mockup_3.jpg','img/portfolio/Stante/mockup_2.jpg','img/portfolio/Stante/mockup_1.jpg','img/portfolio/Stante/mockups_varios_celulares.jpg']},
+  memorias_ed:{index:'12',title:'Memória — Editorial',category:'Design Editorial',cover:'img/portfolio/memorias-nas-calçadas/capa_livro.jpg',position:'center',summary:'Projeto gráfico e diagramação de livro turístico sobre histórias e calçadas do Rio.',overview:'Concepção editorial, capa, miolo e sistema tipográfico para o livro Memória nas Calçadas, dando visibilidade à história e cartografia afetiva.',strategy:'O azul institucional conversa com a sinalização urbana do Rio de Janeiro e organiza mapas, fotografias e relatos históricos.',tools:['illustrator','photoshop'],delivery:'Capa dura, páginas internas diagramadas, kit de papelaria e catálogo.',media:['img/portfolio/memorias-nas-calçadas/capa_livro.jpg','img/portfolio/memorias-nas-calçadas/livro_aberto.jpg','img/portfolio/memorias-nas-calçadas/LOGO PRINCIPAL_H_C.jpg','img/portfolio/memorias-nas-calçadas/logo-e-cor.jpg']},
+
+  /* ===== SOCIAL MEDIAS (7 CARDS) ===== */
+  adrienne:{index:'03',title:'Adrienne Bentes',category:'Social Media',cover:'img/portfolio/banners_cards/adrienne_bentes.jpg',position:'center',summary:'Uma linguagem visual acolhedora e segura para comunicação médica especializada.',overview:'Desenvolvimento de identidade visual e campanha para redes sociais da Dra. Adrienne Bentes, médica coloproctologista e especialista em endoscopia digestiva e tecnologia a laser.',strategy:'A campanha equilibra clareza, proximidade e credibilidade. A direção visual cria continuidade entre temas educativos, rotina clínica e conteúdos de orientação.',tools:['photoshop','illustrator'],delivery:'O sistema se desdobra em posts, séries editoriais e carrosséis com leitura consistente.',media:['img/portfolio/banners_cards/adrienne_bentes.jpg','img/portfolio/POST 1_adri.jpg','img/portfolio/POST 2_adri.jpg','img/portfolio/POST 3_adri.jpg','img/portfolio/POST 4_adri.jpg','img/portfolio/POST 5_adri.jpg','img/portfolio/POST 6_adri.jpg']},
+  debora:{index:'07',title:'Débora Stürmer',category:'Social Media',cover:'img/portfolio/banners_cards/DEBORA_STURMER.jpg',position:'center',summary:'Conteúdo médico transformado em uma presença digital clara, humana e consistente.',overview:'Desenvolvimento de campanha visual para as redes sociais da Dra. Débora Stürmer, reunindo posts estáticos, carrosséis, stories e conteúdos educativos.',strategy:'O projeto organiza temas diversos em uma identidade reconhecível, equilibrando informação, confiança e leveza para apoiar uma comunicação recorrente.',tools:['photoshop','illustrator'],delivery:'Feed, peças individuais e carrosséis formam um ecossistema visual contínuo.',media:['img/portfolio/banners_cards/DEBORA_STURMER.jpg','img/portfolio/01.png','img/portfolio/02.png','img/portfolio/03.png','img/portfolio/04.png','img/portfolio/05.png','img/portfolio/06.png','img/portfolio/POST7.png','img/portfolio/POST 8.png','img/portfolio/POST9.png','img/portfolio/POST 10.1.png']},
+  cpa:{index:'13',title:'Clínica CPA',category:'Social Media & Campanha',cover:'img/portfolio/CPA/CPA JUN POST 1.jpg',position:'center',summary:'Direção visual em tons de verde para clínica médica com equipe 100% feminina.',overview:'Campanha mensal para redes sociais da CPA — Coloproctologistas Associados, aliando acolhimento, prevenção e autoridade médica.',strategy:'Grid harmônico 3x2 combinado a carrosséis educativos de alta retenção sobre saúde intestinal e qualidade de vida.',tools:['photoshop','illustrator'],delivery:'Peças estáticas de feed e sequência de carrosséis interativos.',media:['img/portfolio/CPA/CPA JUN POST 1.jpg','img/portfolio/CPA/CPA JUN POST 2.jpg','img/portfolio/CPA/CPA abr POST 3.jpg','img/portfolio/CPA/CPA jun POST 4.jpg','img/portfolio/CPA/CPA abr POST 5.jpg','img/portfolio/CPA/CPA-JUNHO-POST-6.png']},
+  aura:{index:'14',title:'AURA Digital',category:'Social Media & Branding',cover:'img/portfolio/AURA/post 06_06 (jogo).jpg',position:'center',summary:'Peças de impacto e direção de arte vibrante para engajamento em redes sociais.',overview:'Série de criativos e posts desenvolvidos para a marca AURA, explorando tipografia expressiva, fotografia e composições dinâmicas.',strategy:'Cada peça foi desenhada para parar o scroll no feed mantendo unidade cromática e assinatura visual própria.',tools:['photoshop','illustrator'],delivery:'Conjunto de posts de campanha e peças interativas para feed.',media:['img/portfolio/AURA/post 06_06 (jogo).jpg','img/portfolio/AURA/post 09_06.jpg','img/portfolio/AURA/post 15_06.jpg','img/portfolio/AURA/post 18_06.jpg','img/portfolio/AURA/post19.jpg']},
+  adrienne_carro:{index:'15',title:'Adrienne — Carrosséis',category:'Carrossel Interativo',cover:'img/portfolio/POST-8-carro_01.png',position:'center',summary:'Narrativa visual contínua em 7 slides sobre mitos e verdades na coloproctologia.',overview:'Desenvolvimento de carrosséis educativos com transição fluida entre lâminas para o perfil da Dra. Adrienne Bentes.',strategy:'Hierarquia tipográfica clara e ritmo de deslize pensado para maximizar salvamentos e compartilhamentos.',tools:['photoshop','illustrator'],delivery:'Sequência completa de 7 lâminas conectadas.',media:['img/portfolio/POST-8-carro_01.png','img/portfolio/POST-8-carro_02.png','img/portfolio/POST-8-carro_03.png','img/portfolio/POST-8-carro_04.png','img/portfolio/POST-8-carro_05.png','img/portfolio/POST-8-carro_06.png','img/portfolio/POST-8-carro_07.png']},
+  debora_carro:{index:'16',title:'Débora — Editorial',category:'Carrossel Estética',cover:'img/portfolio/POST 10.1.png',position:'center',summary:'Carrossel editorial de 5 lâminas sobre naturalidade estética e dermatologia.',overview:'Sequência visual sofisticada em tons terrosos e off-white para educação de pacientes em dermatologia estética.',strategy:'Layout editorial inspirado em revistas de beleza e bem-estar, reforçando posicionamento premium.',tools:['photoshop','illustrator'],delivery:'Carrossel completo de 5 slides em alta resolução.',media:['img/portfolio/POST 10.1.png','img/portfolio/POST 10.2.png','img/portfolio/POST 10.3.png','img/portfolio/POST 10.4.png','img/portfolio/POST 10.5.png']},
+  cpa_carro:{index:'17',title:'CPA — Prevenção',category:'Carrossel Informativo',cover:'img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_01.png',position:'center',summary:'Guia visual em 5 slides sobre exames preventivos e saúde integrativa.',overview:'Desdobramento educativo da campanha da Clínica CPA voltado à conscientização e autocuidado.',strategy:'Contraste entre verde escuro institucional e fundos suaves para leitura rápida no mobile.',tools:['photoshop','illustrator'],delivery:'Carrossel de 5 slides finalizado para Instagram.',media:['img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_01.png','img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_02.png','img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_03.png','img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_04.png','img/portfolio/CPA/CPA-JUN-POST-8-CARROSSEL_05.png']},
+
+  /* ===== EDIÇÃO DE VÍDEO & MOTION (6 CARDS) ===== */
+  shell:{index:'02',title:'Shell',category:'Edição de Vídeo & Motion',cover:'img/portfolio/banners_cards/shell.jpg',position:'center',summary:'Montagem e motion para comunicar projetos, pessoas e movimento dentro da Shell.',overview:'Amostra de montagem e motion design desenvolvida para vídeos institucionais da Shell, com foco nos projetos da companhia e na comunicação interna com seus colaboradores.',strategy:'O ritmo da edição organiza a informação sem perder energia. Elementos gráficos, cortes e transições trabalham juntos para tornar a narrativa corporativa mais direta e envolvente.',tools:['premiere','after'],delivery:'A entrega final reúne edição, acabamento e motion em peças audiovisuais institucionais.',media:[{video:'https://drive.google.com/file/d/1ILkdwAjzsTZV6SwZE9l4BXx0Bc_hOc4_/preview'},{video:'https://drive.google.com/file/d/1AyevKei0-9TExSF5zS3Qs_K3ttqpz2Qk/preview'}]},
+  au:{index:'05',title:'Academia do Universitário',category:'Edição de Vídeo & Motion',cover:'img/logo_au.png',coverClass:'orange',summary:'Conteúdo audiovisual pensado para autoridade, ritmo e retenção.',overview:'Parceria de produção audiovisual para a Academia do Universitário, incluindo vídeo institucional e peças verticais com foco em empreendedorismo, posicionamento e presença digital.',strategy:'Cortes dinâmicos, legendas e motion organizam falas e criam pontos de atenção. O sistema foi pensado para funcionar tanto em uma narrativa institucional quanto em conteúdos curtos.',tools:['premiere','after','capcut'],delivery:'A entrega combina peças institucionais e linguagem adaptável a vídeos verticais.',media:[{video:'https://drive.google.com/file/d/1M_F3s7hwAxKjZHBPGNEQXVAiD2IllTVV/preview'},{video:'https://drive.google.com/file/d/1YB57TbKuCFo00IikUmMD8oA3N6b7TgiO/preview'},{image:'img/servicos/REELS - EDIÇAO.jpg'}]},
+  led_globo:{index:'18',title:'Prêmio LED Globo',category:'Motion Design Premiado',cover:'img/servicos/2da588cac59c65b7f696b55736ee2b0c.jpg',position:'center',summary:'Motion de MiniMapa vencedor do Prêmio LED Globo, mapeando informação visual com precisão.',overview:'Projeto de motion design premiado que traduz dados e localização espacial em uma narrativa gráfica dinâmica.',strategy:'Animação de curvas, câmera 2.5D e sincronia sonora para guiar o espectador com clareza e impacto cinematográfico.',tools:['after','illustrator'],delivery:'Três peças de motion design finalizadas para exibição.',media:[{video:'https://drive.google.com/file/d/1qaRoTwM5QhxuSzjGDVvJi9ix1BbfYRcY/preview'},{video:'https://drive.google.com/file/d/1gnj2VW0SWIOUWCqMiY7rtsbiqodZi2w-/preview'},{video:'https://drive.google.com/file/d/1fJCZETNXBbE24Uq-fgQ8FHq1plbvV5Vo/preview'}]},
+  stages:{index:'19',title:'Stages — Motion',category:'Campanha de Motion',cover:'img/servicos/REELS - EDIÇAO.jpg',position:'center',summary:'Campanha de motion design de 18s focada em dinamismo, ritmo tipográfico e impacto.',overview:'Peça publicitária em motion graphics desenvolvida para a Stages com transições rápidas e identidade sonora marcante.',strategy:'Tipografia cinética aliada a cortes no beat para retenção máxima nos primeiros segundos.',tools:['after'],delivery:'Vídeo horizontal Full HD finalizado.',media:[{video:'https://drive.google.com/file/d/1k_LgbGzkV57eLqPuIyVjgDekuTVH-z0A/preview'}]},
+  s2t_motion:{index:'20',title:'Stories2Tell',category:'Logo Motion',cover:'img/logo_s2t.png',coverClass:'logo',summary:'Animação de logotipo criada para transmitir a fluidez e essência narrativa da marca.',overview:'Desenvolvimento de assinatura animada (Logo Motion) para a produtora Stories2Tell (antiga selu.).',strategy:'Curvas de animação suaves (easy-ease) que revelam a marca com personalidade e síntese visual.',tools:['after'],delivery:'Vinheta oficial de assinatura para produções audiovisuais.',media:[{video:'https://drive.google.com/file/d/1SNx4_v6jiNMmByZmqjKZhA2Huxn-PEBS/preview'}]},
+  poplug:{index:'21',title:'Álbum Poplug (TresD)',category:'Motion Ilustração',cover:'img/servicos/COBERTURA DE EVENTO.jpg',position:'center',summary:'Animação em motion de ilustração autoral exclusiva para identidade visual de álbum musical.',overview:'Integração entre ilustração digital e pós-produção em After Effects para o lançamento do álbum "Poplug" (TresD).',strategy:'Separação de camadas ilustradas, parallax de cenário e efeitos de iluminação para dar vida à capa em formato vertical.',tools:['after','clipstudio','photoshop'],delivery:'Visualizer vertical 9:16 para plataformas digitais e redes sociais.',media:[{video:'https://drive.google.com/file/d/1emWS4SNqXy9ofdJEM_POvUVsfoyqhtzZ/preview'}]},
+
+  /* ===== ILUSTRAÇÃO EDITORIAL (CARD DA HOME -> ABRE A GALERIA MASONRY) ===== */
+  almirante:{index:'06',title:'Almirante Negro',category:'Ilustração Editorial',placeholder:true,openIllustrations:true,summary:'Um projeto de ilustração editorial e arquivo autoral disposto em galeria Masonry.',overview:'Clique para explorar a página dedicada de ilustrações em layout Masonry (estilo Pinterest) com visualização ampliada e fundo desfocado.',strategy:'A galeria reúne estudos de personagem, ilustração editorial, cenas narrativas e arte-final.',tools:['clipstudio','illustrator','photoshop'],delivery:'Galeria interativa em layout Masonry.',media:[]}
+};
+
+const projectOrder=['palha','shell','adrienne','memorias','au','almirante','debora','stante'];
+
+const rails=[
+  {title:'IDENTIDADE VISUAL',ids:['palha','memorias','stante','globo','palha_pack','stante_app','memorias_ed']},
+  {title:'SOCIAL MEDIAS',ids:['adrienne','debora','cpa','aura','adrienne_carro','debora_carro','cpa_carro']},
+  {title:'EDIÇÃO DE VÍDEO',ids:['shell','au','led_globo','stages','s2t_motion','poplug']}
+];
+
+const illusPath = file => 'img/ilustracoes/' + encodeURIComponent(file);
+
+const illustrations = [
+  { id:'illus-01', title:'', technique:'', category:'Editorial', image:illusPath('POPLUG CAPA_V10_S.BORDA-5.jpg') },
+  { id:'illus-02', title:'', technique:'', category:'Editorial', image:illusPath('ilustra_quarteto_fantastico.jpg') },
+  { id:'illus-03', title:'', technique:'', category:'Quadrinhos & Cenas', image:illusPath('Ilustração6 (2).png') },
+  { id:'illus-04', title:'', technique:'', category:'Editorial', image:illusPath('1746026485947.png') },
+  { id:'illus-05', title:'', technique:'', category:'Personagens & Concept', image:illusPath('Ilustração5 (2).png') },
+  { id:'illus-06', title:'', technique:'', category:'Editorial', image:illusPath('MARIO KART ILUSTRA_v2.jpg') },
+  { id:'illus-07', title:'', technique:'', category:'Personagens & Concept', image:illusPath('ilustra_personagem_robo.jpg') },
+  { id:'illus-08', title:'', technique:'', category:'Quadrinhos & Cenas', image:illusPath('ilustra_jujutsu_aquarela.jpg') },
+  { id:'illus-09', title:'', technique:'', category:'Editorial', image:illusPath('Ilustração2 (1).png') },
+  { id:'illus-10', title:'', technique:'', category:'Personagens & Concept', image:illusPath('ilustra_volei_ataque.jpg') },
+  { id:'illus-11', title:'', technique:'', category:'Quadrinhos & Cenas', image:illusPath('COZINHA.jpg') },
+  { id:'illus-12', title:'', technique:'', category:'Editorial', image:illusPath('SSD REDRAGON - HIKSEMI_0_0.png') },
+  { id:'illus-13', title:'', technique:'', category:'Personagens & Concept', image:illusPath('teste amarelo.png') },
+  { id:'illus-14', title:'', technique:'', category:'Quadrinhos & Cenas', image:illusPath('SEA1.jpg') },
+  { id:'illus-15', title:'', technique:'', category:'Sketchbook & Estudos', image:illusPath('ilustra_samurai_hachura.jpg') },
+  { id:'illus-16', title:'', technique:'', category:'Editorial', image:illusPath('Ilustração 20261120 (3).png') },
+  { id:'illus-17', title:'', technique:'', category:'Quadrinhos & Cenas', image:illusPath('ilustra_horizonte_campo.jpg') },
+  { id:'illus-18', title:'', technique:'', category:'Personagens & Concept', image:illusPath('ilustra_concept_guerreiro.jpg') },
+  { id:'illus-19', title:'', technique:'', category:'Editorial', image:illusPath('file_00000000235c61f7ad43682811626049_conversation_id=67f890cb-46d4-8012-b604-a85dcf0c7c10&message_id=cf5f8fe4-1e34-4751-bb1f-d7dc650582df.png') },
+  { id:'illus-20', title:'', technique:'', category:'Sketchbook & Estudos', image:illusPath('croqui.jpg') },
+  { id:'illus-21', title:'', technique:'', category:'Sketchbook & Estudos', image:illusPath('IMG_2855.JPG') },
+  { id:'illus-22', title:'', technique:'', category:'Quadrinhos & Cenas', image:illusPath('ilustra_pagina_hq_acao.jpg') },
+  { id:'illus-23', title:'', technique:'', category:'Sketchbook & Estudos', image:illusPath('ilustra_estudo_anatomia_01.jpg') },
+  { id:'illus-24', title:'', technique:'', category:'Sketchbook & Estudos', image:illusPath('ilustra_estudo_anatomia_02.jpg') },
+  { id:'illus-25', title:'', technique:'', category:'Personagens & Concept', image:illusPath('Model-Candinho.jpg') },
+  { id:'illus-26', title:'', technique:'', category:'Personagens & Concept', image:illusPath('Ilustração.png') },
+  { id:'illus-27', title:'', technique:'', category:'Quadrinhos & Cenas', image:illusPath('pag1.jpg') },
+  { id:'illus-28', title:'', technique:'', category:'Quadrinhos & Cenas', image:illusPath('PG2.jpg') },
+  { id:'illus-29', title:'', technique:'', category:'Quadrinhos & Cenas', image:illusPath('PG4.jpg') },
+  { id:'illus-30', title:'', technique:'', category:'Quadrinhos & Cenas', image:illusPath('PG5.jpg') },
+  { id:'illus-31', title:'', technique:'', category:'Personagens & Concept', image:illusPath('Concept Art - Contra Corrent.jpg') },
+  { id:'illus-32', title:'', technique:'', category:'Personagens & Concept', image:illusPath('Concept Art - Contra Corrent - Cores e Roupas.jpg') },
+  { id:'illus-33', title:'', technique:'', category:'Personagens & Concept', image:illusPath('Concept Art - atualizado.jpg') },
+  { id:'illus-34', title:'', technique:'', category:'Personagens & Concept', image:illusPath('Concept Art - paiv2.jpg') },
+  { id:'illus-35', title:'', technique:'', category:'Personagens & Concept', image:illusPath('Concept Art - pai.jpg') },
+  { id:'illus-36', title:'', technique:'', category:'Personagens & Concept', image:illusPath('Concept Art - filho cor.jpg') },
+  { id:'illus-37', title:'', technique:'', category:'Personagens & Concept', image:illusPath('C.A FILHO NOVO.jpg') },
+  { id:'illus-38', title:'', technique:'', category:'Personagens & Concept', image:illusPath('FILHO VELHO_costas.jpg') }
+];
+
+const faqs=[
+  ['Como funciona o início de um projeto?','A conversa começa com um briefing para entender contexto, objetivo, público e formato da entrega. A partir disso, alinhamos escopo, referências e uma direção de trabalho antes da produção.'],
+  ['Quais tipos de projeto você atende?','Atendo projetos de identidade visual, design para redes sociais, ilustração, edição de vídeo, motion design e produção audiovisual. Demandas híbridas também podem combinar mais de uma dessas frentes.'],
+  ['Você trabalha de forma remota ou presencial?','Projetos de design, ilustração e pós-produção podem acontecer de forma remota. Captação, cobertura e direção audiovisual podem ser presenciais, conforme local e necessidade da produção.'],
+  ['Como funcionam os prazos?','O cronograma depende do escopo e da complexidade de cada entrega. Depois do briefing, proponho etapas claras e um calendário realista para criação, ajustes e finalização.'],
+  ['Quantas rodadas de ajustes estão incluídas?','A quantidade de rodadas é combinada junto ao escopo. O objetivo é concentrar feedbacks por etapa para manter o processo organizado e chegar a uma solução consistente.'],
+  ['Em quais formatos os arquivos são entregues?','Os formatos são definidos pelo uso final: arquivos para redes, impressão, apresentações, vídeo ou materiais editáveis quando isso fizer parte do combinado.'],
+  ['Você também faz captação e direção audiovisual?','Sim. Além da edição e do motion, posso atuar em captação, cobertura, fotografia e direção audiovisual de acordo com as necessidades do projeto.'],
+  ['Como solicito um orçamento?','Use a página de contato, selecione o serviço e conte brevemente sobre o projeto. A mensagem será enviada pelo WhatsApp para continuarmos a conversa com mais contexto.']
+];
+
+let currentPage='main';
+let projectOrigin='main';
+let illustrationsOrigin='works';
+let activeIllusCategory='Todas';
+let filteredIllustrations=[...illustrations];
+let activeLightboxIndex=0;
+const savedScroll={main:0,works:0,illustrations:0,about:0,faq:0,contact:0};
+
+/* =====================================================================
+   COMPONENTE REUTILIZÁVEL DE ANIMAÇÃO DE TÍTULOS (WORD-BY-WORD 60FPS)
+   ===================================================================== */
+let titleObserver = null;
+
+function splitTitleIntoWords(el, forceRebuild = false) {
+  if (!el) return;
+  if (el.dataset.titleSplit === 'true' && !forceRebuild) return;
+  const rawHtml = (forceRebuild ? el.innerHTML : (el.dataset.rawHtml || el.innerHTML)).trim();
+  if (!rawHtml) return;
+  el.dataset.rawHtml = rawHtml;
+  const plainText = el.textContent.trim();
+  if (plainText) el.setAttribute('aria-label', plainText);
+
+  /* Divide por espaços preservando tags inline como <span>.</span> anexadas à palavra */
+  const tokens = rawHtml.split(/\s+(?![^<]*>)/).filter(Boolean);
+  el.innerHTML = tokens
+    .map((word, idx) => `<span class="title-word" style="display:inline-block;--w-idx:${idx}" aria-hidden="true">${word}</span>`)
+    .join(' ');
+  el.classList.add('title-anim');
+  el.dataset.titleSplit = 'true';
+}
+
+function initTitleAnimations(scopeEl) {
+  const root = scopeEl || document.querySelector('.page.active') || document;
+  const titles = root.querySelectorAll('[data-animate-title]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  titles.forEach(el => splitTitleIntoWords(el));
+
+  if (reducedMotion) {
+    titles.forEach(el => {
+      el.classList.remove('is-out');
+      el.classList.add('is-in');
+    });
+    return;
+  }
+
+  if (!titleObserver) {
+    titleObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('is-out');
+          entry.target.classList.add('is-in');
+          /* Dispara apenas uma vez ao entrar na viewport (once: true) */
+          titleObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -4% 0px' });
+  }
+
+  titles.forEach(el => {
+    if (!el.classList.contains('is-in')) {
+      titleObserver.observe(el);
+    }
+  });
+}
+
+function projectVisual(project,context){
+  if(project.placeholder) return '<div class="editorial-placeholder"><strong>Galeria Masonry · Ver Ilustrações</strong></div>';
+  return `<img src="${project.cover}" alt="Capa do projeto ${project.title}" style="object-position:${project.position||'center'}" loading="lazy">`;
+}
+
+function renderHomeProjects(){
+  document.getElementById('homeProjectGrid').innerHTML=projectOrder.map((id,i)=>{
+    const p=projects[id];
+    const clickHandler=p.openIllustrations?`openIllustrations('main')`:`openProject('${id}','main')`;
+    return `<a class="project-card ${i>1?'reveal-card':''}" href="#${p.openIllustrations?'ilustracoes':'projeto-'+id}" onclick="${clickHandler};return false;"><div class="project-cover ${p.coverClass==='logo'?'logo-cover':p.coverClass==='orange'?'orange-cover':''}"><span class="card-index">${p.index}</span>${projectVisual(p,'home')}</div><div class="card-copy"><h3>${p.title}</h3><span>${p.category}</span></div></a>`;
+  }).join('');
+}
+
+function renderHomeMarquee(){
+  const card=id=>{
+    const p=projects[id];
+    const clickHandler=p.openIllustrations?`openIllustrations('main')`:`openProject('${id}','main')`;
+    return `<a class="marquee-card ${p.coverClass==='logo'?'logo-marquee':p.coverClass==='orange'?'orange-marquee':''}" href="#${p.openIllustrations?'ilustracoes':'projeto-'+id}" onclick="${clickHandler};return false;">${projectVisual(p,'marquee')}<div class="marquee-card-copy"><h3>${p.title}</h3><span>${p.category}</span></div></a>`;
+  };
+  const row=(ids,direction)=>`<div class="marquee-row marquee-row-${direction}"><div class="marquee-group">${ids.map(card).join('')}</div><div class="marquee-group" aria-hidden="true">${ids.map(card).join('')}</div></div>`;
+  document.getElementById('homeMarquee').innerHTML=row(projectOrder,'left')+row([...projectOrder].reverse(),'right');
+}
+
+function buildRailBlock(rail, ri){
+  const cardsHtml = rail.ids.map((id, idx)=>{
+    const p=projects[id];
+    const workClass = p.coverClass==='logo'?'logo-work':(p.coverClass==='orange'?'orange-work':'');
+    return `<div class="work-card-shell">
+      <a class="work-card ${workClass}" href="#projeto-${id}" onclick="openProject('${id}','works');return false;">
+        <span class="work-card-badge">0${idx+1}</span>
+        ${projectVisual(p,'works')}
+        <div class="work-card-copy">
+          <div>
+            <h3>${p.title}</h3>
+            <p>${p.category}</p>
+          </div>
+          <span class="work-card-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </div>`;
+  }).join('');
+
+  return `<section class="work-rail-section reveal" aria-label="Carrossel ${rail.title}">
+    <div class="rail-backdrop-wrap">
+      <h2 class="rail-backdrop-title" data-animate-title>${rail.title}</h2>
+    </div>
+    <div class="rail-stage" id="rail-stage-${ri}">
+      <button class="rail-side-btn prev" type="button" onclick="scrollRail(${ri},-1)" aria-label="Voltar no carrossel ${rail.title}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="work-rail" data-rail="${ri}" onscroll="handleRailScroll(${ri}, this)">
+        ${cardsHtml}
+      </div>
+      <button class="rail-side-btn next" type="button" onclick="scrollRail(${ri},1)" aria-label="Avançar no carrossel ${rail.title}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>`;
+}
+
+function buildIllustrationsBanner(){
+  return `<section class="illus-banner-section reveal" aria-label="Banner de Ilustrações">
+    <a class="illus-feature-banner" href="#ilustracoes" onclick="openIllustrations('works');return false;">
+      <div class="illus-banner-left">
+        <span class="illus-banner-kicker">✦ Galeria Autoral · Masonry Grid</span>
+        <h2 class="illus-banner-title" data-animate-title>ILUSTRAÇÕES</h2>
+        <p class="illus-banner-desc">
+          Explore todas as ilustrações, estudos de personagem e artes editoriais dispostas em um layout Masonry (estilo Pinterest) com zoom em primeiro plano.
+        </p>
+        <span class="illus-banner-cta">Abrir galeria de ilustrações <span aria-hidden="true">→</span></span>
+      </div>
+      <div class="illus-banner-right">
+        <div class="illus-placeholder-card">
+          <div class="illus-ph-tag">● Placeholder de Capa</div>
+          <strong>ARTE DE CAPA A ANEXAR</strong>
+          <span>Espaço reservado para o banner ilustrado principal. Clique aqui para abrir a página com o grid Masonry completo.</span>
+        </div>
+      </div>
+    </a>
+  </section>`;
+}
+
+function renderWorks(){
+  const html = [
+    buildRailBlock(rails[0], 0),
+    buildIllustrationsBanner(),
+    buildRailBlock(rails[1], 1),
+    buildRailBlock(rails[2], 2)
+  ].join('');
+  document.getElementById('workRails').innerHTML = html;
+}
+
+function handleRailScroll(index, railEl){
+  const stage = document.getElementById(`rail-stage-${index}`);
+  if(stage) stage.classList.toggle('is-scrolled', railEl.scrollLeft > 24);
+}
+
+function renderIllustrationsPage(){
+  const categories = ['Todas', 'Editorial', 'Personagens & Concept', 'Quadrinhos & Cenas', 'Sketchbook & Estudos'];
+  const filtersEl = document.getElementById('illusFilters');
+  if(filtersEl){
+    filtersEl.innerHTML = categories.map(cat => {
+      const count = cat === 'Todas' ? illustrations.length : illustrations.filter(item => item.category === cat).length;
+      const active = cat === activeIllusCategory ? 'active' : '';
+      return `<button class="illus-filter-btn ${active}" type="button" onclick="filterIllustrations('${cat}')">${cat} (${count})</button>`;
+    }).join('');
+  }
+
+  filteredIllustrations = activeIllusCategory === 'Todas'
+    ? [...illustrations]
+    : illustrations.filter(item => item.category === activeIllusCategory);
+
+  const gridEl = document.getElementById('masonryGrid');
+  if(!gridEl) return;
+
+  gridEl.innerHTML = filteredIllustrations.map((item, idx) => {
+    const hasText = Boolean(item.title && item.title.trim());
+    const metaHtml = hasText
+      ? `<div class="masonry-meta">
+           <h3>${item.title}</h3>
+           ${item.technique ? `<p>${item.technique}</p>` : ''}
+         </div>`
+      : '';
+    return `
+    <article class="masonry-item reveal visible" tabindex="0" role="button" aria-label="${hasText ? 'Ampliar ilustração ' + item.title : 'Ampliar ilustração'}" onclick="openIllustrationLightbox(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openIllustrationLightbox(${idx});}">
+      <div class="masonry-visual"${item.aspect ? ` style="aspect-ratio:${item.aspect}"` : ''}>
+        <img src="${item.image}" alt="${hasText ? item.title : ''}" loading="lazy">
+        <div class="masonry-overlay ${hasText ? '' : 'no-text'}">
+          ${metaHtml}
+          <div class="masonry-zoom-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+          </div>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function filterIllustrations(category){
+  activeIllusCategory = category;
+  renderIllustrationsPage();
+}
+
+function setUrlHash(hash){
+  try{history.replaceState(null,'',hash)}catch(e){try{location.hash=hash}catch(_){}}
+}
+
+function openIllustrations(origin='works'){
+  savedScroll[origin] = window.scrollY;
+  illustrationsOrigin = origin;
+  renderIllustrationsPage();
+  navigate('illustrations');
+  setUrlHash('#ilustracoes');
+}
+
+function backFromIllustrations(){
+  navigate(illustrationsOrigin, {restore:true});
+  setUrlHash(illustrationsOrigin === 'works' ? '#trabalhos' : '#home');
+}
+
+function openIllustrationLightbox(index){
+  if(!filteredIllustrations[index]) return;
+  activeLightboxIndex = index;
+  updateLightboxContent();
+  const lb = document.getElementById('illusLightbox');
+  lb.classList.add('open');
+  document.body.classList.add('lightbox-open');
+}
+
+function updateLightboxContent(){
+  const item = filteredIllustrations[activeLightboxIndex];
+  if(!item) return;
+  const hasText = Boolean(item.title && item.title.trim());
+  const frame = document.getElementById('illusLightboxFrame');
+  frame.innerHTML = `<img src="${item.image}" alt="${hasText ? item.title : ''}">`;
+  const bar = document.querySelector('.illus-lightbox-bar');
+  const titleEl = document.getElementById('illusLightboxTitle');
+  const metaEl = document.getElementById('illusLightboxMeta');
+  if(hasText){
+    if(bar) bar.style.display = 'flex';
+    titleEl.textContent = item.title;
+    titleEl.style.display = '';
+    metaEl.textContent = item.technique || '';
+    metaEl.style.display = item.technique ? '' : 'none';
+  } else {
+    if(bar) bar.style.display = 'none';
+  }
+  document.getElementById('illusLightboxCounter').textContent = `${String(activeLightboxIndex + 1).padStart(2, '0')} / ${String(filteredIllustrations.length).padStart(2, '0')}`;
+}
+
+function closeIllustrationLightbox(){
+  const lb = document.getElementById('illusLightbox');
+  if(lb) lb.classList.remove('open');
+  document.body.classList.remove('lightbox-open');
+}
+
+function stepIllustrationLightbox(dir, event){
+  if(event) event.stopPropagation();
+  if(!filteredIllustrations.length) return;
+  activeLightboxIndex = (activeLightboxIndex + dir + filteredIllustrations.length) % filteredIllustrations.length;
+  updateLightboxContent();
+}
+
+function handleLightboxBackdrop(event){
+  if(event.target.id === 'illusLightbox'){
+    closeIllustrationLightbox();
+  }
+}
+
+document.addEventListener('keydown', event => {
+  const lb = document.getElementById('illusLightbox');
+  if(!lb || !lb.classList.contains('open')) return;
+  if(event.key === 'Escape') closeIllustrationLightbox();
+  if(event.key === 'ArrowRight') stepIllustrationLightbox(1);
+  if(event.key === 'ArrowLeft') stepIllustrationLightbox(-1);
+});
+
+function renderFaq(){
+  document.getElementById('faqList').innerHTML=faqs.map((item,i)=>`<div class="faq-item"><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-${i}" onclick="toggleFaq(this)"><span>${item[0]}</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer" id="faq-answer-${i}"><div class="faq-answer-inner"><p>${item[1]}</p></div></div></div>`).join('');
+}
+
+function navigate(page,options={}){
+  if(currentPage!=='project'&&savedScroll[currentPage]!==undefined) savedScroll[currentPage]=window.scrollY;
+  const prevEl = document.getElementById(`page-${currentPage}`);
+  if(prevEl && prevEl !== document.getElementById(`page-${page}`)){
+    prevEl.querySelectorAll('.title-anim.is-in').forEach(t => {
+      t.classList.remove('is-in');
+      t.classList.add('is-out');
+    });
+  }
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  const target=document.getElementById(`page-${page}`);
+  if(!target) return;
+  target.classList.add('active');
+  currentPage=page;
+  closeMenu();
+  updateNav(page==='illustrations'?'works':page);
+  if(!options.keepHash){
+    const hashMap={main:'#home',works:'#trabalhos',illustrations:'#ilustracoes',about:'#sobre',faq:'#duvidas',contact:'#contato'};
+    if(hashMap[page]) setUrlHash(hashMap[page]);
+  }
+  requestAnimationFrame(()=>{
+    window.scrollTo({top:options.restore?(savedScroll[page]||0):0,behavior:'auto'});
+    initReveals();
+    initTitleAnimations(target);
+    if(page==='main') initProjectReveals();
+  });
+}
+
+function updateNav(page){
+  document.querySelectorAll('.nav-link').forEach(link=>{
+    const active=link.dataset.nav===page;
+    link.classList.toggle('active',active);
+    if(active) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+function openProject(id,origin){
+  if(!projects[id]) return;
+  if(projects[id].openIllustrations){
+    openIllustrations(origin);
+    return;
+  }
+  savedScroll[origin]=window.scrollY;
+  projectOrigin=origin;
+  renderProject(projects[id]);
+  navigate('project',{keepHash:true});
+  setUrlHash(`#projeto-${id}`);
+}
+
+function backFromProject(){
+  navigate(projectOrigin,{restore:true});
+}
+
+function renderProject(p){
+  document.getElementById('projectKicker').textContent=`${p.index} — ${p.category}`;
+  const titleEl = document.getElementById('projectTitle');
+  titleEl.textContent = p.title;
+  titleEl.classList.remove('is-in', 'is-out');
+  splitTitleIntoWords(titleEl, true);
+  document.getElementById('projectSummary').textContent=p.summary;
+  document.getElementById('projectOverview').textContent=p.overview;
+  document.getElementById('projectStrategy').textContent=p.strategy;
+  document.getElementById('projectDeliveryText').textContent=p.delivery;
+  const cover=document.getElementById('projectHeroCover');
+  cover.className='project-detail-cover'+(p.coverClass?' logo-detail':'');
+  cover.innerHTML=p.placeholder?'<div class="editorial-placeholder"><strong>Material em preparação</strong></div>':`<img src="${p.cover}" alt="Capa do projeto ${p.title}">`;
+  document.getElementById('projectTools').innerHTML=p.tools.length?p.tools.map(key=>tools[key]?`<span class="tool-chip"><img src="${tools[key].icon}" alt="">${tools[key].name}</span>`:'').join(''):'<span class="tool-chip">Ferramentas a documentar</span>';
+  const media=document.getElementById('projectMedia');
+  if(!p.media.length){media.innerHTML=`<div class="delivery-empty"><div><h3>Em preparação</h3><p>${p.delivery}</p></div></div>`;return}
+  media.innerHTML=p.media.map((item,i)=>{const data=typeof item==='string'?{image:item}:item;const wide=i===0||data.video;return `<div class="delivery-item ${wide?'wide':''}">${data.video?`<iframe src="${data.video}" title="Vídeo do projeto ${p.title}" allow="autoplay; fullscreen" loading="lazy" allowfullscreen></iframe>`:`<img src="${data.image}" alt="Entrega do projeto ${p.title}" loading="lazy">`}</div>`}).join('');
+}
+
+function toggleMenu(){document.getElementById('navList').classList.add('open')}
+function closeMenu(){document.getElementById('navList').classList.remove('open')}
+function scrollRail(index,direction){
+  const rail=document.querySelector(`[data-rail="${index}"]`);
+  if(rail) rail.scrollBy({left:direction*460,behavior:'smooth'});
+}
+function toggleFaq(button){
+  const expanded=button.getAttribute('aria-expanded')==='true';
+  button.setAttribute('aria-expanded',String(!expanded));
+  document.getElementById(button.getAttribute('aria-controls')).classList.toggle('open',!expanded);
+}
+function initReveals(){
+  const items=document.querySelectorAll('.page.active .reveal:not(.visible)');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(el=>el.classList.add('visible'));return}
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+  items.forEach(el=>observer.observe(el));
+}
+function initProjectReveals(){
+  const cards=document.querySelectorAll('.reveal-card:not(.visible)');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){cards.forEach(el=>el.classList.add('visible'));return}
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+  cards.forEach(el=>observer.observe(el));
+}
+function sendWhatsApp(event){
+  event.preventDefault();
+  const name=document.getElementById('contactName').value.trim()||'um visitante';
+  const service=document.getElementById('contactService').value||'não especificado';
+  const message=document.getElementById('contactMessage').value.trim();
+  const text=`Olá Icaro! Meu nome é ${name}. Tenho interesse em ${service}.${message?' '+message:''}`;
+  window.open(`https://wa.me/5521966011905?text=${encodeURIComponent(text)}`,'_blank','noopener');
+}
+
+const heroCircle=document.getElementById('heroCircle');
+let mouseX=0,mouseY=0,circleX=0,circleY=0;
+if(matchMedia('(pointer:fine)').matches){
+  document.addEventListener('mousemove',event=>{if(currentPage!=='main')return;mouseX=(event.clientX-innerWidth*.74)*.025;mouseY=(event.clientY-innerHeight*.49)*.025});
+  (function animateCircle(){circleX+=(mouseX-circleX)*.08;circleY+=(mouseY-circleY)*.08;if(heroCircle)heroCircle.style.transform=`translate(calc(-50% + ${circleX}px),calc(-50% + ${circleY}px))`;requestAnimationFrame(animateCircle)})();
+}
+window.addEventListener('scroll',()=>{
+  document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>25);
+  if(currentPage==='main'&&heroCircle){
+    const progress=Math.min(1,window.scrollY/650);
+    const size=(innerWidth<760?230:370)+progress*80;
+    heroCircle.style.width=size+'px';
+    heroCircle.style.height=size+'px';
+  }
+},{passive:true});
+
+function handleInitialHash(){
+  const h=(location.hash||'').toLowerCase();
+  if(h==='#trabalhos') navigate('works',{keepHash:true});
+  else if(h==='#ilustracoes') openIllustrations('works');
+  else if(h==='#sobre') navigate('about',{keepHash:true});
+  else if(h==='#duvidas') navigate('faq',{keepHash:true});
+  else if(h==='#contato') navigate('contact',{keepHash:true});
+  else if(h.startsWith('#projeto-')){
+    const id=h.replace('#projeto-','');
+    if(projects[id]) openProject(id,'works');
+  }
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderHomeProjects();
+  renderHomeMarquee();
+  renderWorks();
+  renderIllustrationsPage();
+  renderFaq();
+  initReveals();
+  initProjectReveals();
+  initTitleAnimations(document.getElementById('page-main'));
+  handleInitialHash();
+});
+</script>
+</body>
+</html>

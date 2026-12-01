@@ -1,0 +1,11 @@
+# Tratar arquivos de mídia e fontes como binários nativos do Git (sem Git LFS, compatível com GitHub Pages)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
