@@ -1010,52 +1010,55 @@ p{font-weight:400}
 @media(max-width:768px){
   :root{--container-w:calc(100% - 32px)}
   html,body,main,.page{overflow-x:hidden;overflow-x:clip}
-  .page{padding-top:62px}
-  .home-page{padding-top:62px}
+  .page{padding-top:70px}
+  .home-page{padding-top:70px}
 
   /* 2. Navegação superior mobile em pílulas com scroll horizontal + indicador ">" */
-  .site-header{height:62px;background:rgba(247,244,238,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(17,17,17,.08)}
+  .site-header{height:70px;background:rgba(247,244,238,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(17,17,17,.08)}
   .site-header.scrolled{box-shadow:0 4px 18px rgba(24,18,12,.06)}
-  .header-inner{width:100%;padding:0 12px 0 16px;gap:0;position:relative}
+  .header-inner{width:100%;padding:0 10px 0 16px;gap:0;position:relative}
   .logo,.menu-toggle,.menu-close{display:none!important}
   .site-header nav{width:100%;position:relative;display:flex;align-items:center;min-width:0}
   .nav-list{position:static;inset:auto;transform:none!important;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;width:100%;background:transparent;padding:4px 36px 4px 0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
   .nav-list::-webkit-scrollbar{display:none}
   .nav-list li:first-child{display:none}
   .nav-list li{flex:none}
-  .nav-link{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:9999px;border:1.4px solid rgba(17,17,17,.22);background:var(--white);color:var(--ink);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.1;transition:background .22s,color .22s,border-color .22s}
+  .nav-link{display:inline-flex;align-items:center;gap:6px;padding:9px 17px;border-radius:9999px;border:1.3px solid rgba(17,17,17,.18);background:var(--white);color:var(--ink);font-size:.76rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.1;transition:background .18s,color .18s,border-color .18s}
   .nav-link::after{display:none}
   .nav-link.active{background:var(--ink);border-color:var(--ink);color:#fff}
-  .nav-link .nav-plus{width:15px;height:15px;margin-right:0;font-size:.72rem}
-  .mobile-nav-more{display:grid;place-items:center;position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:36px;border:0;padding-left:8px;background:linear-gradient(90deg,rgba(247,244,238,0) 0%,var(--paper) 42%,var(--paper) 100%);color:var(--ink);cursor:pointer;z-index:4;transition:opacity .25s ease}
+  .nav-link .nav-plus{width:18px;height:18px;margin-right:0;font-size:.8rem}
+  .mobile-nav-more{display:grid;place-items:center;position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:40px;border:0;padding-left:8px;background:linear-gradient(90deg,rgba(247,244,238,0) 0%,var(--paper) 42%,var(--paper) 100%);color:var(--ink);cursor:pointer;z-index:4;transition:opacity .25s ease}
   .mobile-nav-more.is-end{opacity:0;pointer-events:none}
 
-  /* 3. Hero Mobile exclusivo com texto orgânico contornando a foto (shape-outside) */
+  /* 3. Hero Mobile exclusivo — Retrato amplo à direita + 4 linhas orgânicas contornando */
   .hero{display:none!important}
-  .mobile-hero{display:block;position:relative;padding:10px 16px 14px;background:var(--paper);overflow:hidden}
-  .mobile-hero-flow{position:relative;min-height:204px}
+  .mobile-hero{display:block;position:relative;padding:12px 16px 14px;background:var(--paper);overflow:hidden}
+  .mobile-hero-flow{position:relative;min-height:290px}
   .mobile-hero-flow::after{content:'';display:table;clear:both}
-  .mobile-hero-orb{position:absolute;right:-24px;top:24px;width:168px;height:168px;border-radius:50%;background:var(--orange);z-index:0;pointer-events:none}
-  .mobile-hero-portrait{float:right;position:relative;z-index:2;width:clamp(196px,55vw,248px);height:auto;aspect-ratio:1/1;object-fit:contain;margin:-4px -22px 2px 4px;shape-outside:polygon(44% 3%,17% 13%,12% 28%,23% 36%,19% 46%,19% 55%,23% 65%,25% 74%,38% 76%,43% 85%,37% 100%,100% 100%,100% 0%);shape-margin:12px;filter:drop-shadow(0 12px 22px rgba(30,15,5,.14))}
-  .mobile-hero-title{position:relative;z-index:3;margin:0;padding-top:24px;font-family:Quinn,sans-serif;font-weight:800;font-size:clamp(2.28rem,10.2vw,3.1rem);line-height:.95;letter-spacing:-.5px;text-transform:uppercase;color:var(--ink);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;word-break:normal}
+  .mobile-hero-orb{position:absolute;right:-66px;top:92px;width:clamp(210px,56vw,250px);height:clamp(210px,56vw,250px);border-radius:50%;background:var(--orange);z-index:0;pointer-events:none}
+  .mobile-hero-portrait{float:right;position:relative;z-index:2;width:clamp(268px,74vw,328px);height:auto;aspect-ratio:1/1;object-fit:contain;margin:4px -52px 0 -8px;shape-outside:polygon(44% 3%,17% 13%,12% 28%,23% 36%,19% 46%,19% 55%,23% 65%,25% 74%,38% 76%,43% 85%,37% 100%,100% 100%,100% 0%);shape-margin:10px;filter:drop-shadow(0 10px 20px rgba(30,15,5,.12))}
+  .mobile-hero-title{position:relative;z-index:3;margin:0;padding-top:64px;font-family:Quinn,sans-serif;font-weight:800;font-size:clamp(2.65rem,11.6vw,3.4rem);line-height:.91;letter-spacing:-.6px;text-transform:uppercase;color:var(--ink);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;word-break:normal}
 
   /* 4. Animação palavra por palavra do título mobile (ease-in-out + fade + translateY) */
   .m-word{display:inline-block;max-width:100%;hyphens:auto;-webkit-hyphens:auto;opacity:0;transform:translateY(14px);will-change:transform,opacity;transition:transform .62s cubic-bezier(0.45,0,0.55,1),opacity .56s cubic-bezier(0.45,0,0.55,1);transition-delay:calc(var(--mw-idx,0) * 75ms)}
   .mobile-hero-title.is-in .m-word{opacity:1;transform:translateY(0)}
 
-  /* 5. Botões de ação (CTAs) lado a lado abaixo do Hero */
-  .mobile-hero-actions{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:10px}
-  .mobile-hero-actions .btn{width:100%;min-height:46px;padding:10px 12px;font-size:.82rem;white-space:nowrap}
+  /* 5. Botões de ação (CTAs) lado a lado encostados logo abaixo do retrato */
+  .mobile-hero-actions{clear:both;position:relative;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:0;margin-top:-2px}
+  .mobile-hero-actions .btn{width:100%;min-height:52px;padding:12px 14px;font-size:.9rem;font-weight:700;white-space:nowrap}
+  .mobile-hero-actions .btn-outline{border-width:1.5px;background:var(--paper)}
 
-  /* 6. Grid de trabalhos recentes (2 por linha, formato ampliado) */
-  .home-projects{margin-top:0;padding:10px 0 64px!important;background:var(--paper)}
+  /* 6. Grid de trabalhos recentes (2 por linha, cards quase quadrados com título interno branco) */
+  .home-projects{margin-top:0;padding:8px 0 64px!important;background:var(--paper)}
   .home-projects .container{width:100%;padding-inline:16px}
-  .home-grid{grid-template-columns:repeat(2,1fr);gap:18px 12px}
-  .project-cover{aspect-ratio:3/4;border-radius:16px;box-shadow:0 10px 26px rgba(32,22,16,.1)}
-  .card-index{width:28px;height:28px;top:10px;left:10px;font-size:.64rem}
-  .card-copy{display:block;padding-top:9px}
-  .card-copy h3{font-size:1.06rem;line-height:1.06}
-  .card-copy span{display:block;text-align:left;max-width:none;font-size:.72rem;margin-top:3px}
+  .home-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .project-card{position:relative;border-radius:20px;overflow:hidden;background:#171717;box-shadow:0 12px 28px rgba(24,18,12,.12)}
+  .project-cover{aspect-ratio:1/1.05;border-radius:0;box-shadow:none}
+  .project-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 44%,rgba(0,0,0,.84) 100%);pointer-events:none;z-index:1}
+  .card-index{width:30px;height:30px;top:12px;left:12px;z-index:3;background:rgba(247,244,238,.94);font-size:.7rem;font-weight:700}
+  .card-copy{position:absolute;left:14px;right:14px;bottom:13px;z-index:3;padding-top:0;display:flex;flex-direction:column;gap:2px}
+  .card-copy h3{color:#fff;font-size:1.08rem;line-height:1.02;letter-spacing:-.2px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+  .card-copy span{display:block;text-align:left;max-width:none;color:rgba(255,255,255,.82);font-size:.64rem;font-weight:500;margin-top:0;line-height:1.25}
 
   /* Home seções inferiores (Marquee & Clientes) */
   .selected-marquee{padding:52px 0 56px!important}
@@ -1157,7 +1160,7 @@ p{font-weight:400}
   .contact-form .btn{width:100%}
 
   /* Páginas internas de Projetos mobile */
-  .project-detail-page{padding-top:62px}
+  .project-detail-page{padding-top:70px}
   .project-detail-hero{grid-template-columns:1fr;height:auto;max-height:none}
   .project-detail-copy{padding:26px 16px 28px}
   .project-back{margin-bottom:14px;font-size:.82rem}
@@ -1190,10 +1193,10 @@ p{font-weight:400}
   .footer-inner{align-items:flex-start;flex-direction:column;gap:8px;font-size:.76rem}
 }
 @media(max-width:420px){
-  .mobile-hero-title{font-size:clamp(1.95rem,9vw,2.45rem);padding-top:26px}
-  .mobile-hero-portrait{width:188px;margin:-2px -20px 4px 2px}
-  .mobile-hero-orb{width:152px;height:152px;top:28px}
-  .mobile-hero-actions .btn{font-size:.78rem;padding:10px 8px}
+  .mobile-hero-title{font-size:clamp(2.45rem,11.6vw,3.05rem);padding-top:56px}
+  .mobile-hero-portrait{width:clamp(250px,73vw,292px);margin:4px -48px 0 -8px}
+  .mobile-hero-orb{width:205px;height:205px;top:86px;right:-62px}
+  .mobile-hero-actions .btn{font-size:.86rem;min-height:50px;padding:10px 10px}
   .life-collage{grid-template-columns:1fr}
   .life-photo:first-child{grid-row:auto;min-height:160px}
 }
